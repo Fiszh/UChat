@@ -55,6 +55,10 @@
             RegEx: /^https:\/\/[a-zA-Z0-9-]+\.pogly\.gg\//,
             type: "full",
         },
+        {
+            RegEx: /^https:\/\/[a-zA-Z0-9-]+\.ftk\.li\//,
+            type: "full",
+        },
     ];
 
     const isSiteAllowed = (url: string | null) => {
