@@ -104,4 +104,26 @@ export default {
             values: "boolean",
         },
     ],
+    fontCustom: [
+        {
+            param: "font",
+            values: null,
+        },
+    ],
+    font: [
+        {
+            param: "font",
+            values: {
+                "1": "Baloo Tammudu 2",
+                "3": "Roboto",
+                "4": "Lato",
+                "5": "Noto Sans",
+                "6": "Source Code Pro",
+                "8": "Comfortaa",
+                "9": "Dancing Script",
+                "10": "Indie Flower",
+                "11": "Open Sans",
+            },
+        },
+    ],
 } as Converter.Settings;
