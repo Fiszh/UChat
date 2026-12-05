@@ -14,6 +14,8 @@ import KICK_main from "#lib/services/KICK/main.js";
 
 import YOUTUBESocket from "./YOUTUBE/chat";
 
+import TikTokSocket from "./TIKTOK/chat";
+
 export default {
     "7TV": {
         main: SevenTV_main,
@@ -36,5 +38,8 @@ export default {
     },
     GOOGLE: {
         ws: new YOUTUBESocket(),
+    },
+    TIKTOK: {
+        ws: new TikTokSocket(),
     },
 };

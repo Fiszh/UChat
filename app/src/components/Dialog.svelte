@@ -80,7 +80,7 @@
         display: flex;
         flex-direction: column;
         max-width: 30rem;
-        max-height: 25rem;
+        // max-height: 25rem;
 
         border-radius: 0.5rem;
 

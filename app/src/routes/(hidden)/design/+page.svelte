@@ -30,6 +30,7 @@
     import DankChat from "#components/logos/dankchat.svelte";
     import Bluzyrino from "#components/logos/bluzyrino.svelte";
     import Enhancer from "#components/logos/enhancer.svelte";
+    import Tiktok from "#components/logos/tiktok.svelte";
 
     let selectorOptions = $state([
         { enabled: true, label: "Lorem" },
@@ -129,6 +130,7 @@
         <DankChat {brandColor} />
         <Bluzyrino {brandColor} />
         <Enhancer {brandColor} />
+        <Tiktok {brandColor} />
     {/snippet}
 
     {#snippet dropdown()}

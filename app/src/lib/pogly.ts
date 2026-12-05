@@ -22,6 +22,7 @@ function generateDefaults() {
             if (!s["hide"]) {
                 switch (s["type"]) {
                     case "text":
+                    case "dropdown":
                         return {
                             variableName: s["param"],
                             variableType: 1,
@@ -159,6 +160,14 @@ export function generatePoglyWidget() {
             variableLive: true,
             variableDescription:
                 "YouTube channel ID, not the handle. Can run alongside a other channels.",
+        },
+        {
+            variableName: "tiktok",
+            variableType: 1,
+            variableValue: "",
+            variableLive: true,
+            variableDescription:
+                "TikTok channel name. Can run alongside a other channels.",
         },
         ...defaults,
     ];

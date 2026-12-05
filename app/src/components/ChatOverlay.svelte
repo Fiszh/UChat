@@ -3,7 +3,7 @@
 
     import ChatDisplay from "./ChatDisplay.svelte";
 
-    import { globals, loadingInfo } from "#stores/global.js";
+    import { globals, invalidChannel, loadingInfo } from "#stores/global.js";
     import { clearChat } from "#lib/chat.js";
 
     import { getMainUser, connectToWS } from "#lib/overlayIndex.js";
@@ -39,11 +39,13 @@
         const TwitchChannelID = params.get("id");
         const KickChannelName = params.get("kick");
         const YouTubeChannelID = params.get("youtube");
+        const TikTokChannelName = params.get("tiktok");
 
         let loaded = $state<Record<Platforms, boolean | null>>({
             TWITCH: TwitchChannelName || TwitchChannelID ? false : null,
             KICK: KickChannelName ? false : null,
             GOOGLE: YouTubeChannelID ? false : null,
+            TIKTOK: TikTokChannelName ? false : null,
         });
 
         let allChannelsLoaded = $derived(
@@ -83,14 +85,33 @@
         }
 
         if (YouTubeChannelID) {
-            Services["GOOGLE"]["ws"].on("open", () => {
-                loaded["GOOGLE"] = true;
+            if (!YouTubeChannelID.startsWith("UC")) {
+                invalidChannel.set(true);
+            } else {
+                Services["GOOGLE"]["ws"].on("open", () => {
+                    loaded["GOOGLE"] = true;
 
-                Services["GOOGLE"]["ws"].subscribe(YouTubeChannelID);
-            });
+                    Services["GOOGLE"]["ws"].subscribe(YouTubeChannelID);
+                });
 
-            globals["channels"]["GOOGLE"]["ID"] = YouTubeChannelID;
-            Services["GOOGLE"]["ws"].connect();
+                globals["channels"]["GOOGLE"]["ID"] = YouTubeChannelID;
+                Services["GOOGLE"]["ws"].connect();
+            }
+        }
+
+        if (TikTokChannelName) {
+            if (TikTokChannelName.startsWith("@")) {
+                invalidChannel.set(true);
+            } else {
+                Services["TIKTOK"]["ws"].on("open", () => {
+                    loaded["TIKTOK"] = true;
+
+                    Services["TIKTOK"]["ws"].subscribe(TikTokChannelName);
+                });
+
+                globals["channels"]["TIKTOK"]["Name"] = TikTokChannelName;
+                Services["TIKTOK"]["ws"].connect();
+            }
         }
 
         for (const [key, value] of params) {

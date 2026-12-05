@@ -370,7 +370,7 @@
                 "item_5": "Using \"Reset Settings\" clears all locally saved settings in your browser.",
                 "item_6": "We log requests only when a platform requires our server to provide data. Logged details may include the channel, overlay version, referrer, user agent, cache status, and Cloudflare Ray ID. We don't log or store IP addresses.",
                 "item_7": "Requests pass through Cloudflare, which processes data separately under its own privacy policy.",
-                "item_end": "UChat and all services under unii.dev are independent and are not affiliated, endorsed by, or sponsored by Twitch Interactive, Inc., YouTube, LLC, or Kick Streaming Pty Ltd."
+                "item_end": "UChat and all services under unii.dev are independent and are not affiliated, endorsed by, or sponsored by Twitch Interactive, Inc., YouTube, LLC, Kick Streaming Pty Ltd., or TikTok Ltd."
             },
             "faq_items": {
                 "item_1": {

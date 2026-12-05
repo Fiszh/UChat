@@ -10,7 +10,7 @@
 
     import { page } from "$app/state";
     import Banner from "#components/Banner.svelte";
-    import { isMobile } from "#stores/global.js";
+    import { isMobile, showImportDialog } from "#stores/global.js";
 
     import { RenderScan } from "svelte-render-scan";
     import ToastWrapper from "#components/toast/Wrapper.svelte";
@@ -19,6 +19,8 @@
     import UChat from "#components/logos/uchat.svelte";
     import MobileTopbar from "#components/mobileTopbar.svelte";
     import DebugDialog from "#components/dialogs/debug.svelte";
+    import ImportWidget from "#components/dialogs/import.svelte";
+    import InvalidChannel from "#components/InvalidChannel.svelte";
 
     let { data, children } = $props();
 
@@ -100,6 +102,8 @@
 
 {#if mounted}
     <div style="display:contents;">
+        <InvalidChannel />
+
         {#if !data.hasChannel}
             {#if isPogly()}
                 <main>
@@ -112,6 +116,9 @@
                 </main>
             {:else}
                 <ToastWrapper />
+
+                <ImportWidget bind:show={$showImportDialog} />
+
                 {#if data.statusMessage == null}
                     <Banner type="fail" />
                 {:else if data.statusMessage && (data.statusMessage.type || data.statusMessage.message)}

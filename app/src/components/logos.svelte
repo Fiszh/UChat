@@ -15,6 +15,7 @@
     import DankChatComponent from "#components/logos/dankchat.svelte";
     import BluzyrinoComponent from "#components/logos/bluzyrino.svelte";
     import EnhancerComponent from "./logos/enhancer.svelte";
+    import TikTokComponent from "./logos/tiktok.svelte";
 
     export const logos: Record<string, Snippet<[boolean]>> = {
         "7tv": SevenTV,
@@ -32,6 +33,7 @@
         dankchat: DankChat,
         bluzyrino: Bluzyrino,
         enhancer: Enhancer,
+        tiktok: TikTok,
     };
 </script>
 
@@ -65,4 +67,7 @@
 {/snippet}
 {#snippet Enhancer(brandColor: boolean)}
     <EnhancerComponent {brandColor} />
+{/snippet}
+{#snippet TikTok(brandColor: boolean)}
+    <TikTokComponent {brandColor} />
 {/snippet}

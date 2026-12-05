@@ -8,6 +8,7 @@
         Brush,
         Languages,
         MessageSquarePlus,
+        Import,
     } from "@lucide/svelte";
 
     import moment from "moment/min/moment-with-locales";
@@ -22,7 +23,7 @@
     import { page } from "$app/state";
     import Github from "#components/logos/github.svelte";
     import Button from "#components/Inputs/Button.svelte";
-    import { isMobile } from "#stores/global.js";
+    import { isMobile, showImportDialog } from "#stores/global.js";
     import type { Snippet } from "svelte";
     import UChat from "#components/logos/uchat.svelte";
     import HelpNotice from "#components/helpNotice.svelte";
@@ -102,6 +103,9 @@
 {#snippet LanguagesIcon()}
     <Languages size={$isMobile ? "15" : "20"} />
 {/snippet}
+{#snippet ImportIcon()}
+    <Import size={$isMobile ? "15" : "20"} />
+{/snippet}
 
 {#snippet sideBarButton(
     href: string | (() => void),
@@ -143,19 +147,20 @@
 
     <nav>
         {@render sideBarButton("/", HouseIcon, $t("sidebar.home"))}
-        {@render sideBarButton(
-            "/message-creator",
-            MessageCreatorIcon,
-            $isMobile
-                ? $t("sidebar.message_creator.mobile")
-                : $t("sidebar.message_creator.pc"),
-        )}
 
         {@render sideBarButton(
             () => (convertDialog = true),
             ArrowLeftRightIcon,
             $t("sidebar.convert"),
         )}
+
+        {#if !$isMobile}
+            {@render sideBarButton(
+                () => showImportDialog.set(true),
+                ImportIcon,
+                $t("display.bottom.overlay_url.import_settings"),
+            )}
+        {/if}
 
         {@render sideBarButton(
             () => (localizationDialog = true),
@@ -164,16 +169,25 @@
                 ? $t("sidebar.language.mobile")
                 : $t("sidebar.language.pc"),
         )}
-        {#if dev}
-            {@render sideBarButton("/design", DesignIcon, "Design")}
-            {@render sideBarButton("/teapot", CoffeeIcon, "Teapot")}
-        {/if}
 
         {@render sideBarButton(
             "/help",
             InfoIcon,
             $isMobile ? $t("sidebar.info.mobile") : $t("sidebar.info.pc"),
         )}
+
+        {@render sideBarButton(
+            "/message-creator",
+            MessageCreatorIcon,
+            $isMobile
+                ? $t("sidebar.message_creator.mobile")
+                : $t("sidebar.message_creator.pc"),
+        )}
+
+        {#if dev}
+            {@render sideBarButton("/design", DesignIcon, "Design")}
+            {@render sideBarButton("/teapot", CoffeeIcon, "Teapot")}
+        {/if}
 
         {@render sideBarButton(
             "https://github.com/Fiszh/UChat/issues/new",

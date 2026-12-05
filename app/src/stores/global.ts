@@ -110,6 +110,9 @@ interface Globals {
             ID: string | null;
             Handle: string | null;
         };
+        TIKTOK: {
+            Name: string | null;
+        };
     };
 }
 
@@ -151,6 +154,9 @@ export const globals: Globals = {
             ID: null,
             Handle: null,
         },
+        TIKTOK: {
+            Name: null,
+        },
     },
 
     // OTHER
@@ -159,3 +165,6 @@ export const globals: Globals = {
 
 export const API_URL = import.meta.env.API_URL;
 export const WS_URL = import.meta.env.WS_URL;
+
+export let showImportDialog = writable<boolean>(false);
+export let invalidChannel = writable<boolean>(false);
