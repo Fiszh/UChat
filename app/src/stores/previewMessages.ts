@@ -95,14 +95,14 @@ export const previewMessages = [
     },
     {
         tags: {
-            username: "cascow_",
-            "display-name": "cascoW_",
+            username: "cascomaid",
+            "display-name": "CascoMaid",
             "user-id": 143164700,
             "badges-raw": "bingbonglove/1",
             badges: { bingbonglove: "1" },
             color: "#00DDC0",
         },
-        message: "I'm thinking Miku, Miku Ooh-ee-ooh",
+        message: "I'm thinking Miku, Miku Ooh-ee-ooh mikuL",
     },
 ].map((m) => ({
     ...m,
