@@ -499,7 +499,7 @@ Services["7TV"].ws.on("rename_emote", (id, actor, data) => {
     emotes.update((emoteData) => {
         const found_set = getSavedSet(id, undefined, emoteData);
 
-        if (found_set && "ste" in found_set) {
+        if (found_set && "set" in found_set) {
             const foundEmote = found_set["set"]["emotes"].find(
                 (emote) => emote.name === data.old.name,
             );
