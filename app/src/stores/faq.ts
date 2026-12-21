@@ -43,7 +43,7 @@ export const faqItems = [
                 descKey: "pages.help.faq_items.item_4.commands.hideloading",
             },
             {
-                cmd: "!multichat",
+                cmd: "!multiplatform",
                 descKey: "pages.help.faq_items.item_4.commands.multichat",
             },
         ],
