@@ -263,6 +263,10 @@
             "ffzEffects": {
                 "name": "Efeitos de emote FrankerFaceZ",
                 "description": "Permitir que os utilizadores usem efeitos de emotes FrankerFaceZ"
+            },
+            "reply": {
+                "name": "Display replies",
+                "description": "Show Twitch chat replies and the messages they respond to (Twitch only)"
             }
         }
     },
