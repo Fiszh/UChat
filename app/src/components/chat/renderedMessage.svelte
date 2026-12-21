@@ -21,6 +21,8 @@
         };
 
         platform?: Platforms;
+
+        wrap?: boolean;
     };
 
     const twitchID = globals["channels"]["TWITCH"]["ID"];
@@ -33,6 +35,7 @@
         gif,
         user,
         platform = "TWITCH",
+        wrap = true,
     }: Props = $props();
 
     let parsedMessage =
@@ -66,6 +69,7 @@
     "type" in parsedMessage[0]
         ? parsedMessage[0]["type"]
         : undefined}
+    class:wrap
 >
     {#if typeof (parsedMessage ?? text) == "string"}
         <span class="text-part">{@html parsedMessage ?? text}</span>
@@ -96,21 +100,23 @@
 
 {#if __DEBUG__}
     <style lang="scss">
-        span[data-first-type="other"] {
-            outline: red solid 1px;
+        span:has([data-first-type]) {
+            & > span[data-first-type="other"] {
+                outline: red solid 1px;
 
-            &::after {
-                content: "text";
-                color: red;
+                &::after {
+                    content: "text";
+                    color: red;
+                }
             }
-        }
 
-        span:not([data-first-type="other"]) {
-            outline: blue solid 1px;
+            & > span:not([data-first-type="other"]) {
+                outline: blue solid 1px;
 
-            &::after {
-                content: "non text";
-                color: blue;
+                &::after {
+                    content: "non text";
+                    color: blue;
+                }
             }
         }
     </style>
@@ -118,11 +124,13 @@
 
 <style lang="scss">
     span {
-        display: inline;
-        vertical-align: baseline;
-        white-space: normal;
-        overflow-wrap: anywhere;
-        word-break: break-word;
+        .wrap {
+            display: inline;
+            vertical-align: baseline;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
 
         & > :global(*) {
             margin-inline: var(--flex-gap);

@@ -53,7 +53,7 @@ async function getLastMessages(channel_name: string) {
         for (const message of messages) {
             const parsed = parseIRCLine(message);
 
-            assignMessage(parsed);
+            assignMessage({ ...parsed, history: true });
         }
     }
 }

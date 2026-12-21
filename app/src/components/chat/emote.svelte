@@ -119,7 +119,7 @@
     {:else if "bits" in emoteInfo}
         <span class="bits">
             {@render Emote(emoteInfo["bits"])}
-            {emoteInfo["bits"]["bits"]}
+            <span>{emoteInfo["bits"]["bits"]}</span>
         </span>
     {:else}
         {@render Emote(emoteInfo)}
@@ -148,8 +148,13 @@
 
         font-size: inherit;
 
+        &:has(.bits) {
+            grid-auto-rows: auto;
+        }
+
         .bits {
-            display: flex;
+            display: inline-flex;
+            align-items: center;
         }
 
         img {

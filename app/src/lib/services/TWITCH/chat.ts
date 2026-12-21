@@ -41,6 +41,7 @@ interface ParsedMessage {
     channel: string;
     message: string;
     service: "TWITCH";
+    history?: boolean;
 }
 
 const MAX_RECONNECTS = 10;
@@ -123,10 +124,11 @@ export function assignMessage(parsed: ReturnType<typeof parseIRCLine>) {
             >;
 
             if (
-                isUChatMod("TWITCH", parsed.tags["user-id-raw"]) ||
-                parsed["tags"]["mod"] ||
-                (parsed.tags["user-id-raw"] as string) ==
-                    globals["channels"]["TWITCH"]["ID"]
+                (isUChatMod("TWITCH", parsed.tags["user-id-raw"]) ||
+                    parsed["tags"]["mod"] ||
+                    (parsed.tags["user-id-raw"] as string) ==
+                        globals["channels"]["TWITCH"]["ID"]) &&
+                !parsed["history"]
             )
                 execCommand(parsed.message);
 
