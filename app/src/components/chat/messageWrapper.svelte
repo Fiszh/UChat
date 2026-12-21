@@ -196,6 +196,7 @@
                             "user-id-raw": tags["reply-parent-user-id-raw"],
                         },
                     }}
+                    wrap={false}
                 />
             </span>
         </span>

@@ -124,7 +124,7 @@
 
 <style lang="scss">
     span {
-        .wrap {
+        &.wrap {
             display: inline;
             vertical-align: baseline;
             white-space: normal;
