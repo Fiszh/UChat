@@ -6,7 +6,7 @@
     import type { HTMLAttributes } from "svelte/elements";
 
     type Props = {
-        platform: Types7TV.Connection["platform"];
+        platform: Types7TV.Connection["platform"] | string;
         platformID: string;
         backgroundColor: string;
         children: Snippet;

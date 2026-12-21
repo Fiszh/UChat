@@ -146,6 +146,11 @@ export const configs: Setting[] = [
     },
     {
         type: "boolean",
+        param: "reply",
+        value: true,
+    },
+    {
+        type: "boolean",
         param: "gifs",
         value: false,
     },

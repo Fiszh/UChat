@@ -50,13 +50,31 @@ export function assignMessage(parsed: ReturnType<typeof parseIRCLine>) {
         case "CLEARMSG":
             if (!modActions) break;
 
+            const targetMsgId = parsed.tags.merged["target-msg-id"];
+
             messages.update((arr) =>
-                arr.filter((item) => {
-                    if (item["service"] != "TWITCH") return item;
-                    if ("tags" in item == false) return item;
-                    if (item.tags["id"] != parsed.tags.merged["target-msg-id"])
-                        return item;
-                }),
+                arr
+                    .filter(
+                        (item) =>
+                            item.service !== "TWITCH" ||
+                            !("tags" in item) ||
+                            item.tags.id !== targetMsgId,
+                    )
+                    .map((item) => {
+                        console.log(item);
+                        return "tags" in item &&
+                            "reply-parent-msg-id" in item["tags"] &&
+                            item["tags"]["reply-parent-msg-id"] === targetMsgId
+                            ? {
+                                  ...item,
+                                  tags: {
+                                      ...item["tags"],
+                                      "reply-parent-msg-body": "<removed>",
+                                      "reply-parent-msg-body-raw": "<removed>",
+                                  },
+                              }
+                            : item;
+                    }),
             );
 
             break;
@@ -64,16 +82,32 @@ export function assignMessage(parsed: ReturnType<typeof parseIRCLine>) {
             if (!modActions) break;
 
             if (parsed.tags.merged["target-user-id"]) {
+                const targetUserId = parsed.tags.merged["target-user-id"];
+
                 messages.update((arr) =>
-                    arr.filter((item) => {
-                        if (item["service"] != "TWITCH") return item;
-                        if ("tags" in item == false) return item;
-                        if (
-                            item.tags["user-id"] !=
-                            parsed.tags.merged["target-user-id"]
+                    arr
+                        .filter(
+                            (item) =>
+                                item.service !== "TWITCH" ||
+                                !("tags" in item) ||
+                                item.tags["user-id"] !== targetUserId,
                         )
-                            return item;
-                    }),
+                        .map((item) =>
+                            "tags" in item &&
+                            "reply-parent-user-id" in item["tags"] &&
+                            item["tags"]["reply-parent-user-id"] ===
+                                targetUserId
+                                ? {
+                                      ...item,
+                                      tags: {
+                                          ...item["tags"],
+                                          "reply-parent-msg-body": "<removed>",
+                                          "reply-parent-msg-body-raw":
+                                              "<removed>",
+                                      },
+                                  }
+                                : item,
+                        ),
                 );
             } else {
                 messages.update((arr) =>

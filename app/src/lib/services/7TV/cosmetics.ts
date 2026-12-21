@@ -11,7 +11,7 @@ import cosmetics_multiple from "./GQL/cosmetics/multiple.gql?raw";
 
 function hasMatchingOwner(
     owners: Types7TV.Connection[],
-    platform: Types7TV.Connection["platform"],
+    platform: Types7TV.Connection["platform"] | string,
     platformID: string,
 ) {
     return owners.some(
@@ -24,34 +24,28 @@ function hasMatchingOwner(
 }
 
 export function getPaint(
-    platform: Types7TV.Connection["platform"],
+    platform: Types7TV.Connection["platform"] | string,
     platformID: string,
 ): Paint | undefined {
-    const currentCosmetics = get(cosmetics);
-
-    return Object.values(currentCosmetics.paints).find((paint) =>
+    return Object.values(get(cosmetics).paints).find((paint) =>
         hasMatchingOwner(paint.owner, platform, platformID),
     );
 }
 
 export function getBadge(
-    platform: Types7TV.Connection["platform"],
+    platform: Types7TV.Connection["platform"] | string,
     platformID: string,
 ): SevenTVBadge | undefined {
-    const currentCosmetics = get(cosmetics);
-
-    return Object.values(currentCosmetics.badges).find((badge) =>
+    return Object.values(get(cosmetics).badges).find((badge) =>
         hasMatchingOwner(badge.owner, platform, platformID),
     );
 }
 
 export function getPersonalSets(
-    platform: Types7TV.Connection["platform"],
+    platform: Types7TV.Connection["platform"] | string,
     platformID: string,
 ): Types7TV.Set[] | undefined {
-    const currentCosmetics = get(cosmetics);
-
-    return Object.values(currentCosmetics.sets).filter((set) =>
+    return Object.values(get(cosmetics).sets).filter((set) =>
         hasMatchingOwner(set.owner, platform, platformID),
     );
 }

@@ -90,8 +90,15 @@ export const previewMessages = [
             "badges-raw": "destiny-2-the-final-shape-streamer/1",
             badges: { "destiny-2-the-final-shape-streamer": "1" },
             color: "#28A656",
+            "reply-parent-msg-body":
+                "Thats a real jammer ShoulderDance RaveTime",
+            "reply-parent-msg-body-raw":
+                "Thats a real jammer ShoulderDance RaveTime",
+            "reply-parent-msg-id": "1",
+            "reply-parent-user-id": 166427338,
+            "reply-parent-user-login": "ftk789",
         },
-        message: "gżegżółka bah",
+        message: "@ftk789 gżegżółka bah",
     },
     {
         tags: {

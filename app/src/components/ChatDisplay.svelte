@@ -9,7 +9,7 @@
 
     import { messages, type ChatMessage } from "#lib/chat.js";
     import { settings, type Setting } from "#stores/settings.js";
-    import { badges, globals } from "#stores/global.js";
+    import { badges, globals, replySize } from "#stores/global.js";
     import { generateUUID } from "#lib/overlayIndex.js";
     import { normalizeFont } from "#lib/font.js";
     import { page } from "$app/state";
@@ -117,6 +117,15 @@
                     styles["--chat-font-size"] = setting.value
                         ? `${setting.value}px`
                         : "20px";
+
+                    const reply_font_size =
+                        (setting.value ? Number(setting.value) : 20) * 0.75;
+
+                    replySize.set(reply_font_size);
+
+                    styles["--chat-reply-font-size"] = `${reply_font_size}px`;
+                    styles["--chat-reply-emote-size"] =
+                        `${reply_font_size + 5}px`;
 
                     break;
                 case "fontStroke":
@@ -289,7 +298,7 @@
                     msg?.tags?.["display-name"] ??
                         msg?.sender?.username ??
                         msg?.user?.nickname ??
-                        "",
+                        rawUsername,
                 );
 
                 const valid =
@@ -298,13 +307,13 @@
 
                 if (valid) {
                     return {
+                        ...msg,
                         id: msg?.tags?.id ?? msg?.id ?? generateUUID(), // THIS MAKES SURE MESSAGES WILL NOT MERGE
                         room_id:
                             msg?.tags?.["source-room-id"] ??
                             msg?.["chatroom_id"] ??
                             globals["channels"]["TWITCH"]["ID"] ??
                             0,
-                        ...msg,
                         formattedUser: formatUsername(
                             username,
                             displayName,
@@ -397,14 +406,17 @@
 </div>
 
 <style lang="scss">
+    // this is uneeded but good for fallback
     :global(.chat) {
         --chat-bold: 900;
         --chat-case: unset;
         --chat-font: "Inter";
         --chat-font-size: 20px;
+        --chat-reply-font-size: 15px;
         --chat-font-stroke: unset;
         --chat-shadow: 10;
         --chat-emote-size: 20px;
+        --chat-reply-emote-size: 20px;
         --chat-gif-size: 100px;
         --chat-font-color: #ffffff;
     }
@@ -434,7 +446,12 @@
         color: var(--chat-font-color);
 
         & > :global(*) {
-            filter: drop-shadow(2px 2px 3px rgba(0, 0, 0, var(--chat-shadow)));
+            filter: drop-shadow(
+                calc(var(--chat-font-size) * 0.08)
+                    calc(var(--chat-font-size) * 0.08)
+                    calc(var(--chat-font-size) * 0.12)
+                    rgba(0, 0, 0, var(--chat-shadow))
+            );
             // filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.95));
         }
 

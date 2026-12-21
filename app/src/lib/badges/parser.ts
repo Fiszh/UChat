@@ -305,7 +305,8 @@ function getPolandBOTBadge(userstate: SharedUserState): parsedBadge[] {
             badge_url: `https://devpoland.xyz/badges/4x/${role}.avif`,
             alt: role,
             background_color: undefined,
-        }));
+        }))
+        .slice(0, 2);
 }
 
 const toCamelCase = (str: string): string =>
