@@ -30,7 +30,7 @@
         "prettier": "^3.9.6",
         "prettier-plugin-svelte": "^4.1.1",
         "sass-embedded": "^1.100.0",
-        "svelte": "^5.57.2",
+        "svelte": "^5.60.2",
         "svelte-check": "^4.7.5",
         "svelte-render-scan": "^1.1.0",
         "typescript": "^6.0.2",
