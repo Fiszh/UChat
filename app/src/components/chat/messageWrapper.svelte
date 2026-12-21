@@ -11,7 +11,6 @@
     import {
         emotes,
         globals,
-        moreThanOneService,
         multiplatformBadge,
         replySize,
     } from "#stores/global.js";
@@ -150,6 +149,11 @@
     let isReply = $derived<boolean>(
         !!("reply-parent-msg-body" in tags && chatSettings["reply"]),
     );
+
+    const moreThanOneService =
+        Object.values(globals["channels"]).filter((s) =>
+            Object.values(s).find((c) => c != null),
+        ).length > 1;
 </script>
 
 {#snippet Badges()}

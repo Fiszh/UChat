@@ -170,8 +170,3 @@ export let showImportDialog = writable<boolean>(false);
 export let invalidChannel = writable<boolean>(false);
 
 export let replySize = writable<number>(15);
-
-export const moreThanOneService =
-    Object.values(globals["channels"]).filter((s) =>
-        Object.values(s).find((c) => c != null),
-    ).length > 1;
