@@ -370,7 +370,7 @@
                 "item_5": "Usando \"Redefinir configurações\" limpa todas as configurações salvas localmente no seu navegador.",
                 "item_6": "Nós registamos as solicitações apenas quando uma plataforma exige que o nosso servidor forneça dados. Detalhes registados podem incluir o canal, a versão da sobreposição, o referrer, o status do utilizador, o cache e o ID do CloudFlare Ray. Nós não registamos ou armazenamos endereços IP.",
                 "item_7": "Pedidos passam pelo Cloudflare, que processa dados separadamente sob a sua própria política de privacidade.",
-                "item_end": "UChat e todos os serviços sob unii.dev são independentes e não são afiliados, endossados ou patrocinados pela Twitch Interactive, Inc. YouTube, LLC ou Kick Streaming Pty Ltd."
+                "item_end": "UChat and all services under unii.dev are independent and are not affiliated, endorsed by, or sponsored by Twitch Interactive, Inc., YouTube, LLC, Kick Streaming Pty Ltd., or TikTok Ltd."
             },
             "faq_items": {
                 "item_1": {
