@@ -13,7 +13,7 @@
     import Input from "#components/Inputs/Input.svelte";
     import Color from "#components/Inputs/Color.svelte";
     import { removeParam, setParam } from "#lib/params.js";
-    import { isMobile } from "#stores/global.js";
+    import { isMobile, showImportDialog } from "#stores/global.js";
     import { initBadges } from "#lib/loadChat.js";
     import { addToast } from "#lib/toast.js";
     import HelpNotice from "#components/helpNotice.svelte";
@@ -23,7 +23,6 @@
     import { shake } from "#lib/shake.js";
     import Pogly from "#components/logos/pogly.svelte";
     import PoglyWidget from "#components/dialogs/pogly_widget.svelte";
-    import ImportWidget from "#components/dialogs/import.svelte";
 
     let hex = $state("#191919");
     let customMessageValue = $state("");
@@ -50,6 +49,13 @@
             },
             mode: "id",
         },
+        tiktok: {
+            input: {
+                name: "",
+                id: "",
+            },
+            mode: "name",
+        },
     });
 
     let showChannelManager = $state(false);
@@ -57,7 +63,10 @@
     let channelManagerButton = $state<HTMLButtonElement | HTMLAnchorElement>();
 
     let showPoglyDialog = $state(false);
-    let showImportDialog = $state(false);
+
+    let importButtonHover = $state(false);
+    let poglyButtonHover = $state(false);
+    let outputHover = $state(false);
 
     const iconSize = $derived($isMobile ? "0.75rem" : "1.5rem");
 
@@ -87,6 +96,8 @@
         channelInfo["google"]["input"]["name"] = "";
         channelInfo["google"]["input"]["id"] = "";
 
+        channelInfo["tiktok"]["input"]["name"] = "";
+
         settings.set(
             configs.map((c) => {
                 if (c["type"] == "text" || c["type"] == "number") {
@@ -113,7 +124,8 @@
                 $settingsParams["channel"] ||
                 $settingsParams["id"] ||
                 $settingsParams["kick"] ||
-                $settingsParams["youtube"]
+                $settingsParams["youtube"] ||
+                $settingsParams["tiktok"]
             ) {
                 navigator.clipboard
                     .writeText(urlResults)
@@ -183,13 +195,17 @@
             ? setParam("youtube", String(channelInfo["google"]["input"]["id"]))
             : removeParam("youtube"),
     );
+
+    $effect(() =>
+        channelInfo["tiktok"]["input"]["name"].length
+            ? setParam("tiktok", String(channelInfo["tiktok"]["input"]["name"]))
+            : removeParam("tiktok"),
+    );
 </script>
 
 <ChannelManager bind:show={showChannelManager} inputs={channelInfo} />
 
 <PoglyWidget bind:show={showPoglyDialog} />
-
-<ImportWidget bind:show={showImportDialog} />
 
 {#snippet loadBadgesIcon()}
     <ShieldPlus size={iconSize} />
@@ -307,27 +323,53 @@
             </small>
 
             <div class="display">
-                <Input wide readonly bind:value={urlResults} />
+                <Input
+                    wide
+                    readonly
+                    onmouseover={() => (outputHover = !$isMobile)}
+                    onmouseout={() => (outputHover = false)}
+                    bind:value={urlResults}
+                />
                 <Button
                     title={$t("display.bottom.overlay_url.copy_url")}
                     primary
                     onclick={copyUrl}
                     icon={CopyIcon}
                 >
-                    {$t("labels.copy")}
+                    <div
+                        class="hover-label"
+                        class:hovering={(!importButtonHover &&
+                            !poglyButtonHover &&
+                            !outputHover) ||
+                            $isMobile}
+                    >
+                        {$t("labels.copy")}
+                    </div>
                 </Button>
                 <Button
                     title={$t("display.bottom.overlay_url.import_settings")}
                     secondary
                     icon={ImportIcon}
-                    onclick={() => (showImportDialog = true)}
-                />
+                    onclick={() => showImportDialog.set(true)}
+                    onmouseover={() => (importButtonHover = !$isMobile)}
+                    onmouseout={() => (importButtonHover = false)}
+                >
+                    <div class="hover-label" class:hovering={importButtonHover}>
+                        Import
+                    </div>
+                </Button>
                 <Button
                     title={$t("display.bottom.overlay_url.use_as_pogly_widget")}
                     secondary
                     icon={PoglyIcon}
                     onclick={() => (showPoglyDialog = true)}
-                />
+                    onmouseover={() => (poglyButtonHover = !$isMobile)}
+                    onmouseout={() => (poglyButtonHover = false)}
+                >
+                    <div class="hover-label" class:hovering={poglyButtonHover}>
+                        Pogly
+                    </div>
+                </Button>
             </div>
         </section>
     </section>
@@ -339,6 +381,21 @@
 
     :root {
         --chat-background: #191919;
+        interpolate-size: allow-keywords;
+    }
+
+    .hover-label {
+        width: 0;
+        overflow: hidden;
+        transition: width 0.3s ease;
+
+        &.hovering {
+            width: unset;
+        }
+    }
+
+    :global(button:has(.hover-label:not(.hovering))) {
+        gap: 0;
     }
 
     #chat-preview {

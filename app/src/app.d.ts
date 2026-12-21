@@ -7,7 +7,7 @@ declare global {
     const __APP_VERSION: string;
     const __DEBUG__: boolean;
 
-    type Platforms = "TWITCH" | "KICK" | "GOOGLE";
+    type Platforms = "TWITCH" | "KICK" | "GOOGLE" | "TIKTOK";
 
     interface Window {
         obsstudio?: boolean;

@@ -7,6 +7,7 @@ export const UChatMods: Record<Platforms, string[]> = {
     TWITCH: ["528761326", "166427338"],
     KICK: ["1235565", "116386"],
     GOOGLE: [],
+    TIKTOK: [],
 };
 
 export const isUChatMod = (platform: Platforms, userid: string) =>
@@ -41,6 +42,7 @@ export function execCommand(message: string) {
                 Services["TWITCH"]["ws"].disconnect();
                 Services["KICK"]["ws"].disconnect();
                 Services["GOOGLE"]["ws"].disconnect();
+                Services["TIKTOK"]["ws"].disconnect();
 
                 break;
             case "chatversion":

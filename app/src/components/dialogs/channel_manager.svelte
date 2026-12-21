@@ -4,6 +4,7 @@
     import Checkbox from "#components/Inputs/Checkbox.svelte";
     import Input from "#components/Inputs/Input.svelte";
     import Kick from "#components/logos/kick.svelte";
+    import Tiktok from "#components/logos/tiktok.svelte";
     import Twitch from "#components/logos/twitch.svelte";
     import Youtube from "#components/logos/youtube.svelte";
     import { addToast } from "#lib/toast.js";
@@ -48,6 +49,7 @@
         kick_name: "[^a-zA-Z0-9-]",
         youtube_id: "[^a-zA-Z0-9_-]",
         youtube_handle: "[^a-zA-Z0-9_.@-]",
+        tiktok_handle: "[^a-zA-Z0-9_.]",
     };
 
     const validateInput = (value: string, type: string): string =>
@@ -244,7 +246,6 @@
                         },
                     }).trim() + "..."}
                     data-platform="TWITCH"
-                    invalid={!inputs["twitch"]["input"]["name"].length}
                     onPaste={checkForChannelLink}
                     onChange={(e) =>
                         (inputs["twitch"]["input"]["name"] = validateInput(
@@ -260,7 +261,6 @@
                             platform: "",
                         },
                     }).trim() + "..."}
-                    invalid={!inputs["twitch"]["input"]["id"].length}
                     onChange={(e) =>
                         (inputs["twitch"]["input"]["id"] = validateInput(
                             (e.currentTarget as HTMLInputElement).value,
@@ -295,7 +295,6 @@
                         },
                     }).trim() + "..."}
                     data-platform="KICK"
-                    invalid={!inputs["kick"]["input"]["name"].length}
                     onPaste={checkForChannelLink}
                     onChange={(e) =>
                         (inputs["kick"]["input"]["name"] = validateInput(
@@ -311,9 +310,8 @@
                             platform: "",
                         },
                     }).trim() + "..."}
-                    invalid={!inputs["kick"]["input"]["id"].length}
                     onChange={(e) =>
-                        (inputs["twitch"]["input"]["id"] = validateInput(
+                        (inputs["kick"]["input"]["id"] = validateInput(
                             (e.currentTarget as HTMLInputElement).value,
                             "number",
                         ))}
@@ -347,7 +345,7 @@
                         },
                     }).trim() + "..."}
                     data-platform="GOOGLE"
-                    invalid={!inputs["google"]["input"]["id"].length ||
+                    invalid={inputs["google"]["input"]["id"].length > 0 &&
                         !inputs["google"]["input"]["id"].startsWith("UC")}
                     onPaste={checkForChannelLink}
                     onChange={(e) =>
@@ -364,7 +362,8 @@
                             platform: "",
                         },
                     }).trim() + "..."}
-                    invalid={!inputs["google"]["input"]["name"].length}
+                    invalid={inputs["google"]["input"]["name"].length > 0 &&
+                        inputs["google"]["input"]["name"].startsWith("@")}
                     onChange={(e) =>
                         (inputs["google"]["input"]["name"] = validateInput(
                             (e.currentTarget as HTMLInputElement).value,
@@ -388,6 +387,30 @@
             >
                 {$t("dialogs.manage_channels.use_channel_handle")}
             </Checkbox>
+        </section>
+        <section>
+            <p>
+                <Tiktok brandColor />
+                TikTok (BETA)
+            </p>
+
+            <Input
+                bind:value={inputs["tiktok"]["input"]["name"]}
+                placeholder={$t("channel_input.name", {
+                    values: {
+                        platform: "",
+                    },
+                }).trim() + "..."}
+                data-platform="TIKTOK"
+                invalid={inputs["tiktok"]["input"]["name"].length > 0 &&
+                    inputs["tiktok"]["input"]["name"].startsWith("@")}
+                onPaste={checkForChannelLink}
+                onChange={(e) =>
+                    (inputs["tiktok"]["input"]["name"] = validateInput(
+                        (e.currentTarget as HTMLInputElement).value,
+                        "tiktok_handle",
+                    ))}
+            />
         </section>
     </div>
 </Dialog>

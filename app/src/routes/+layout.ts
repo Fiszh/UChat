@@ -15,7 +15,8 @@ export const load = async ({ fetch }: LoadEvent) => {
         params.has("channel") ||
         params.has("id") ||
         params.has("kick") ||
-        params.has("youtube");
+        params.has("youtube") ||
+        params.has("tiktok");
 
     try {
         await waitLocale();

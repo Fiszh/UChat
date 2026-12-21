@@ -1,5 +1,6 @@
 import { dev } from "$app/env";
 import * as Sentry from "@sentry/svelte";
+import type { HandleClientError } from "@sveltejs/kit/hooks";
 
 const params = new URLSearchParams(location.search);
 const trackingParam = params.get("track");
@@ -18,3 +19,11 @@ if ((!trackingParam || trackingParam != "0") && !dev && DSN) {
         tracePropagationTargets: ["localhost", /^https:\/\/api\.unii\.dev/],
     });
 }
+
+let logged = false;
+
+export const handleError: HandleClientError = ({ error }) => {
+    if (logged) return;
+    logged = true;
+    console.log("FIRST:", error instanceof Error ? error.stack : error);
+};

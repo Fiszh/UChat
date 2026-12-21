@@ -4,6 +4,7 @@
     import TwitchChatMessage from "#components/chat/twitch/message.svelte";
     import KickChatMessage from "#components/chat/kick/message.svelte";
     import YouTubeChatMessage from "#components/chat/youtube/message.svelte";
+    import TikTokChatMessage from "#components/chat/tiktok/message.svelte";
     import GoogleFont from "./GoogleFont.svelte";
 
     import { messages, type ChatMessage } from "#lib/chat.js";
@@ -55,17 +56,13 @@
 
     const unsubscribeSettings = settings.subscribe((config) => {
         chatSettings = config.reduce<ChatSettings>((acc, setting) => {
-            if (setting.type == "text" && setting.list) {
-                acc[setting.param] = {
-                    value: setting.value.split(" ").filter(Boolean),
-                    default: setting.default!,
-                };
-            } else {
-                acc[setting.param] = {
-                    value: setting.value,
-                    default: setting.default!,
-                };
-            }
+            acc[setting.param] = {
+                value:
+                    setting.type == "text" && setting.list
+                        ? setting.value.split(" ").filter(Boolean)
+                        : setting.value,
+                default: setting.default!,
+            };
 
             return acc;
         }, {});
@@ -254,6 +251,8 @@
             return `${username} (${displayName})`;
         }
 
+        if (platform == "TIKTOK") return username; // i feel like its better to return the username since people might have weird characters
+
         return displayName;
     }
 
@@ -264,7 +263,8 @@
                     msg?.tags?.username ??
                     msg?.sender?.slug ??
                     msg?.author?.name ??
-                    "";
+                    msg?.user?.displayId ??
+                    "INVALID NAME";
                 const username = (
                     typeof rawUsername == "string" ? rawUsername : ""
                 )
@@ -272,7 +272,10 @@
                     .toLowerCase();
 
                 const rawMessage =
-                    msg?.message?.text ?? msg?.message ?? msg?.content ?? "";
+                    msg?.message?.text ??
+                    msg?.message ??
+                    msg?.content ??
+                    "INVALID MESSAGE";
                 const message = (
                     typeof rawMessage == "string" ? rawMessage : ""
                 )
@@ -283,7 +286,10 @@
                 const tags = msg?.tags ?? {};
 
                 const displayName = String(
-                    msg?.tags?.["display-name"] ?? msg?.sender?.username ?? "",
+                    msg?.tags?.["display-name"] ??
+                        msg?.sender?.username ??
+                        msg?.user?.nickname ??
+                        "",
                 );
 
                 const valid =
@@ -296,7 +302,8 @@
                         room_id:
                             msg?.tags?.["source-room-id"] ??
                             msg?.["chatroom_id"] ??
-                            globals["channels"]["TWITCH"]["ID"],
+                            globals["channels"]["TWITCH"]["ID"] ??
+                            0,
                         ...msg,
                         formattedUser: formatUsername(
                             username,
@@ -352,7 +359,7 @@
                 and room id
                 ngl, we need more ids to confuse the devs instead of a unified one like twitch
                 */
-                platform={"KICK"}
+                platform={msg.service}
                 removed={msg.removed}
             />
         {:else if msg.service == "GOOGLE"}
@@ -362,7 +369,17 @@
                 tags={msg}
                 message_id={msg.id}
                 room_id={0}
-                platform={"GOOGLE"}
+                platform={msg.service}
+                removed={msg.removed}
+            />
+        {:else if msg.service == "TIKTOK"}
+            <TikTokChatMessage
+                user={msg.formattedUser}
+                text={msg.content}
+                tags={msg}
+                message_id={msg.id}
+                room_id={0}
+                platform={msg.service}
                 removed={msg.removed}
             />
         {:else}
@@ -372,7 +389,7 @@
                 tags={msg.tags}
                 message_id={msg.id}
                 room_id={msg.room_id}
-                platform={"TWITCH"}
+                platform={msg.service}
                 removed={msg.removed}
             />
         {/if}

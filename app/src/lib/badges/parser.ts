@@ -461,6 +461,8 @@ function getBadgesForKick(userstate: KickUserstate): parsedBadge[] {
     const sevenTVBadge = get7TVBadge(userstate, "KICK");
     if (sevenTVBadge) user_badges.push(sevenTVBadge);
 
+    user_badges.push(...getEnhancerBadges(userstate));
+
     return user_badges;
 }
 
@@ -475,8 +477,6 @@ function getBadgesForYouTube(userstate: YouTubeUserstate): parsedBadge[] {
     const sevenTVBadge = get7TVBadge(userstate, "GOOGLE");
     if (sevenTVBadge) user_badges.push(sevenTVBadge);
 
-    user_badges.push(...getEnhancerBadges(userstate));
-
     return user_badges;
 }
 
@@ -489,7 +489,9 @@ export function parseBadges(
             return getBadgesForKick(userstate as KickUserstate);
         case "GOOGLE":
             return getBadgesForYouTube(userstate as YouTubeUserstate);
-        default:
+        case "TWITCH":
             return getBadgesForTwitch(userstate as TwitchUserstate);
+        default:
+            return []; // just dont do badges instead of directing it to twitch
     }
 }

@@ -17,6 +17,7 @@
     import Emote from "./emote.svelte";
     import { removeMessage } from "#lib/message.js";
     import Gif from "./gif.svelte";
+    import TikTok from "#components/logos/tiktok.svelte";
 
     interface Userstate {
         id: string;
@@ -132,6 +133,8 @@
                     <Kick brandColor />
                 {:else if platform == "GOOGLE"}
                     <YouTube brandColor />
+                {:else if platform == "TIKTOK"}
+                    <TikTok brandColor />
                 {/if}
             </Badge>
         {/if}
