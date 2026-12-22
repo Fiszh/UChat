@@ -454,25 +454,5 @@
             );
             // filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.95));
         }
-
-        /* EMTOTE SIZE SETTINGS */
-        :global(.emote-wrapper) {
-            min-height: var(--chat-emote-size);
-        }
-
-        :global(.emote) {
-            min-height: 5px;
-            max-height: var(--chat-emote-size);
-        }
-
-        /* EMTOTE SIZE SETTINGS */
-        :global(.gif-wrapper) {
-            min-height: var(--chat-gif-size);
-        }
-
-        :global(.gif) {
-            min-height: 5px;
-            max-height: var(--chat-gif-size);
-        }
     }
 </style>

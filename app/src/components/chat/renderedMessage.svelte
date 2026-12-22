@@ -139,6 +139,26 @@
         &:not([data-first-type="other"]) > :global(*:first-child) {
             margin-left: 0;
         }
+
+        /* EMTOTE SIZE SETTINGS */
+        :global(.emote-wrapper) {
+            min-height: var(--chat-emote-size);
+        }
+
+        :global(.emote) {
+            min-height: 5px;
+            max-height: var(--chat-emote-size);
+        }
+
+        /* EMTOTE SIZE SETTINGS */
+        :global(.gif-wrapper) {
+            min-height: var(--chat-gif-size);
+        }
+
+        :global(.gif) {
+            min-height: 5px;
+            max-height: var(--chat-gif-size);
+        }
     }
 
     #unkown {

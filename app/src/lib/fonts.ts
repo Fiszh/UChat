@@ -10,16 +10,17 @@ export interface LocalFontData {
 }
 
 export const font_preload = [
-    "Just Sans",
-    "BLMelody",
-    "Satoshi",
     "Geist",
     "Intern",
+    "BLMelody",
+    "Just Sans",
+    "Satoshi",
 ];
 
 export async function queryLocalFonts(): Promise<LocalFontData[] | string> {
     let data: LocalFontData[] | string = [];
-    if (typeof window == "undefined") return data;
+    if (typeof window == "undefined" || !("queryLocalFonts" in window))
+        return data;
 
     try {
         const status = await (navigator as any).permissions.query({

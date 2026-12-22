@@ -103,24 +103,6 @@
         globals.userNameColor[username] = nameColor;
     });
 
-    let parsedMessage = $state<Awaited<ReturnType<typeof replaceWithEmotes>>>();
-    const parse = async () =>
-        (parsedMessage = await replaceWithEmotes(
-            "reply-parent-msg-body" in tags && chatSettings["reply"]
-                ? text.substring(text.indexOf(" ") + 1)
-                : text, // there is prob a easier way to do this, but fuck it
-            tags,
-            room_id,
-            platform,
-        ));
-
-    parse();
-
-    if (!window.location.search) {
-        emotes.subscribe(() => parse());
-        settings.subscribe(() => parse());
-    }
-
     function usernameColor(name: string) {
         const colors = [
             "#0000FF", // Blue
@@ -189,7 +171,14 @@
                 <Paint
                     {platform}
                     platformID={String(tags["reply-parent-user-id"])}
-                    backgroundColor={"white"}
+                    // we save the username color BUUUUUTTTT
+                    // the chatter can reply to a user that doesnt have their color saved yet
+                    backgroundColor={globals.userNameColor[
+                        tags["reply-parent-user-login"] as string
+                    ] ??
+                        usernameColor(
+                            tags["reply-parent-user-login"] as string,
+                        )}
                 >
                     {@html tags["reply-parent-user-login"]}
                 </Paint>:
