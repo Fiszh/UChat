@@ -1,133 +1,166 @@
 export type StickToBottomOptions = {
     instant?: () => boolean;
     smoothness?: () => number;
-    threshold?: number;
+    content: HTMLElement;
 };
 
-const FRAME = 1000 / 60;
-const USER_SCROLL_WINDOW = 500;
+const FRAME_MS = 1000 / 60;
+const BUCKET_MS = 50;
+const BUCKET_COUNT = 10;
+
+function smoothstep(low: number, high: number, value: number) {
+    const t = Math.min(1, Math.max(0, (value - low) / (high - low)));
+    return t * t * (3 - 2 * t);
+}
 
 export function stickToBottom(
-    el: HTMLElement,
+    viewport: HTMLElement,
     {
         instant = () => false,
         smoothness = () => 0.15,
-        threshold = 80,
-    }: StickToBottomOptions = {},
+        content,
+    }: StickToBottomOptions,
 ): () => void {
-    const distance = () => el.scrollHeight - el.clientHeight - el.scrollTop;
+    const previousBehavior = viewport.style.scrollBehavior;
+    viewport.style.scrollBehavior = "auto";
 
-    let following = true;
-    let userUntil = 0;
-    let raf = 0;
-    let lastFrame = 0;
+    let frame = 0;
+    let lastTime: number | undefined;
+    let anchor: Element | null = null;
+    let anchorY: number | undefined;
+    let disposed = false;
+    let boost = 0;
+    let lastBoostTime: number | undefined;
+    const arrivalCounts = new Uint32Array(BUCKET_COUNT);
+    const arrivalBuckets = new Float64Array(BUCKET_COUNT).fill(-1);
 
-    const prevBehavior = el.style.scrollBehavior;
-    const plainScroll = () => {
-        if (el.style.scrollBehavior !== "auto")
-            el.style.scrollBehavior = "auto";
-    };
+    function recordArrivals(records: MutationRecord[]) {
+        let count = 0;
+        for (const record of records) {
+            for (const node of record.addedNodes) {
+                if (node.nodeType === 1) count++;
+            }
+        }
+        if (!count) return;
+        const bucket = Math.floor(performance.now() / BUCKET_MS);
+        const index = bucket % BUCKET_COUNT;
+        if (arrivalBuckets[index] !== bucket) {
+            arrivalBuckets[index] = bucket;
+            arrivalCounts[index] = 0;
+        }
+        arrivalCounts[index] += count;
+    }
 
-    plainScroll();
+    function messagesPerSecond() {
+        const bucket = Math.floor(performance.now() / BUCKET_MS);
+        let count = 0;
+        for (let i = 0; i < BUCKET_COUNT; i++) {
+            const age = bucket - arrivalBuckets[i];
+            if (age >= 0 && age < BUCKET_COUNT) count += arrivalCounts[i];
+        }
+        return count * (1000 / (BUCKET_MS * BUCKET_COUNT));
+    }
 
-    const jump = () => {
-        plainScroll();
-        el.scrollTop = el.scrollHeight;
-    };
+    const bottom = () =>
+        Math.max(0, viewport.scrollHeight - viewport.clientHeight);
+    const clamp = (value: number, max: number) =>
+        Math.min(max, Math.max(0, value));
+
+    function rememberAnchor() {
+        anchor = content.lastElementChild;
+        anchorY = anchor
+            ? anchor.getBoundingClientRect().top -
+              viewport.getBoundingClientRect().top
+            : undefined;
+    }
 
     function tick(now: number) {
-        raf = 0;
-        if (!following) return;
+        frame = 0;
+        if (disposed) return;
 
-        const remaining = distance();
+        const max = bottom();
+        const top = viewport.scrollTop;
+        const viewportY = viewport.getBoundingClientRect().top;
+        const oldAnchorY =
+            anchor?.parentElement === content
+                ? anchor.getBoundingClientRect().top - viewportY
+                : undefined;
+        const correction =
+            oldAnchorY !== undefined && anchorY !== undefined
+                ? oldAnchorY - anchorY
+                : 0;
+        const start = clamp(
+            top + (Math.abs(correction) > 1 ? correction : 0),
+            max,
+        );
+        const remaining = max - start;
+        const elapsed =
+            lastTime === undefined ? FRAME_MS : Math.min(64, now - lastTime);
+        const base = Math.min(1, Math.max(0.01, smoothness()));
+        const height = Math.max(1, viewport.clientHeight);
+        const desiredBoost = Math.max(
+            smoothstep(12, 55, messagesPerSecond()),
+            smoothstep(0.08, 0.65, remaining / height),
+        );
+        const boostElapsed =
+            lastBoostTime === undefined
+                ? FRAME_MS
+                : Math.min(500, Math.max(0, now - lastBoostTime));
+        const boostTime = desiredBoost > boost ? 90 : 180;
+        boost +=
+            (desiredBoost - boost) * (1 - Math.exp(-boostElapsed / boostTime));
+        lastBoostTime = now;
+        const smoothing = base + (1 - base) * 0.55 * boost;
+        const ease = 1 - Math.pow(1 - smoothing, elapsed / FRAME_MS);
+        const maxStep = Math.max(1, (height * 0.18 * elapsed) / FRAME_MS);
+        const candidate =
+            instant() || base >= 1 || remaining <= 1
+                ? max
+                : Math.min(
+                      max,
+                      start + Math.min(maxStep, Math.max(1, remaining * ease)),
+                  );
+        const next = max - candidate <= 0.5 ? max : candidate;
 
-        if (instant() || remaining <= 1) return jump();
+        const nextAnchor = content.lastElementChild;
+        const nextAnchorY = nextAnchor
+            ? nextAnchor.getBoundingClientRect().top - viewportY
+            : undefined;
+        if (Math.abs(next - top) > 0.01) viewport.scrollTop = next;
 
-        const dt = lastFrame ? Math.min(100, now - lastFrame) : FRAME;
-        lastFrame = now;
+        anchor = nextAnchor;
+        anchorY =
+            nextAnchorY === undefined ? undefined : nextAnchorY - (next - top);
 
-        const s = Math.min(1, Math.max(0.01, smoothness()));
-        const ease = 1 - Math.pow(1 - s, dt / FRAME);
-
-        plainScroll();
-        const before = el.scrollTop;
-        el.scrollTop = before + Math.max(1, remaining * ease);
-
-        if (el.scrollTop == before) return;
-        raf = requestAnimationFrame(tick);
-    }
-
-    function request() {
-        if (!following && distance() <= threshold) following = true;
-        if (!following) return;
-
-        if (instant()) {
-            jump();
-        } else if (!raf) {
-            lastFrame = 0;
-            raf = requestAnimationFrame(tick);
+        if (max - next > 0.5) {
+            lastTime = now;
+            frame = requestAnimationFrame(tick);
+        } else {
+            lastTime = undefined;
         }
     }
 
-    const markUser = () => (userUntil = performance.now() + USER_SCROLL_WINDOW);
-
-    const onWheel = (e: WheelEvent) => {
-        if (e.deltaY < 0) markUser();
-    };
-
-    function onScroll() {
-        if (performance.now() > userUntil) return;
-
-        following = distance() <= threshold;
-        if (following) request();
+    function refresh() {
+        if (!disposed && !frame) frame = requestAnimationFrame(tick);
     }
 
-    const observed = new Set<Element>();
-    const ro = new ResizeObserver(request);
-    const mo = new MutationObserver(() => {
-        sync();
-        request();
+    viewport.scrollTop = bottom();
+    rememberAnchor();
+
+    const resizeObserver = new ResizeObserver(refresh);
+    resizeObserver.observe(viewport);
+    resizeObserver.observe(content);
+    const mutationObserver = new MutationObserver((records) => {
+        recordArrivals(records);
+        refresh();
     });
-
-    function sync() {
-        for (const child of el.children) {
-            if (observed.has(child)) continue;
-
-            observed.add(child);
-            ro.observe(child);
-        }
-
-        for (const child of observed) {
-            if (child.parentElement == el) continue;
-
-            observed.delete(child);
-            ro.unobserve(child);
-        }
-    }
-
-    el.addEventListener("scroll", onScroll, { passive: true });
-    el.addEventListener("wheel", onWheel, { passive: true });
-    el.addEventListener("touchmove", markUser, { passive: true });
-    el.addEventListener("load", request, true);
-    el.addEventListener("error", request, true);
-
-    ro.observe(el);
-    mo.observe(el, { childList: true });
-    sync();
-    jump();
+    mutationObserver.observe(content, { childList: true });
 
     return () => {
-        cancelAnimationFrame(raf);
-
-        ro.disconnect();
-        mo.disconnect();
-
-        el.removeEventListener("scroll", onScroll);
-        el.removeEventListener("wheel", onWheel);
-        el.removeEventListener("touchmove", markUser);
-        el.removeEventListener("load", request, true);
-        el.removeEventListener("error", request, true);
-
-        el.style.scrollBehavior = prevBehavior;
+        disposed = true;
+        if (frame) cancelAnimationFrame(frame);
+        resizeObserver.disconnect();
+        mutationObserver.disconnect();
+        viewport.style.scrollBehavior = previousBehavior;
     };
 }

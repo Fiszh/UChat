@@ -19,17 +19,20 @@
         customStyle?: string;
         scrollSmoothness?: number;
         customMessages?: ChatMessage[];
+        overlay?: boolean;
     };
 
     const {
         customStyle,
         scrollSmoothness = 0.15,
         customMessages,
+        overlay = false,
         ...restProps
     }: Props = $props();
 
-    let chatMessages: Record<string, any>[] = $state([]);
+    let chatMessages: Record<string, any>[] = $state.raw([]);
     let chat: HTMLElement | undefined = $state();
+    let chatContent: HTMLElement | undefined = $state();
 
     let instantScroll = $state(false);
 
@@ -43,7 +46,7 @@
     );
 
     const unsubscribeMessages = messages.subscribe(
-        (msgs) => (chatMessages = msgs),
+        (msgs) => (chatMessages = msgs.slice()),
     );
 
     type ChatSettings = Record<
@@ -211,7 +214,7 @@
 
         if (!username || !message) return false;
 
-        const passed = [
+        return [
             Array.isArray(chatSettings["userBL"].value)
                 ? !chatSettings["userBL"].value.includes(
                       username?.toLowerCase(),
@@ -237,9 +240,7 @@
             !chatSettings["redeem"].value && tags
                 ? !tags?.["custom-reward-id"]
                 : true,
-        ];
-
-        return passed.every(Boolean);
+        ].every(Boolean);
     }
 
     function formatUsername(
@@ -265,70 +266,109 @@
         return displayName;
     }
 
-    let filteredMessages = $derived(
-        chatMessages
-            .map((msg) => {
-                const rawUsername =
-                    msg?.tags?.username ??
-                    msg?.sender?.slug ??
-                    msg?.author?.name ??
-                    msg?.user?.displayId ??
-                    "INVALID NAME";
-                const username = (
-                    typeof rawUsername == "string" ? rawUsername : ""
-                )
-                    .trim()
-                    .toLowerCase();
+    type CachedMessage = {
+        settings: ChatSettings;
+        badges: object;
+        channelId: unknown;
+        removed: unknown;
+        result?: Record<string, any>;
+    };
 
-                const rawMessage =
-                    msg?.message?.text ??
-                    msg?.message ??
-                    msg?.content ??
-                    "INVALID MESSAGE";
-                const message = (
-                    typeof rawMessage == "string" ? rawMessage : ""
-                )
-                    .trim()
-                    .toLowerCase();
+    const messageCache = new WeakMap<object, CachedMessage>();
 
-                const badges = msg?.tags?.badges ?? {};
-                const tags = msg?.tags ?? {};
+    let filteredMessages = $derived.by((): any[] => {
+        const currentSettings = chatSettings;
+        const currentBadges = $badges;
+        const channelId = globals["channels"]["TWITCH"]["ID"];
 
-                const displayName = String(
-                    msg?.tags?.["display-name"] ??
-                        msg?.sender?.username ??
-                        msg?.user?.nickname ??
-                        rawUsername,
+        return chatMessages.flatMap((msg) => {
+            const cached = messageCache.get(msg);
+
+            if (
+                cached &&
+                cached.settings === currentSettings &&
+                cached.badges === currentBadges &&
+                cached.channelId === channelId &&
+                cached.removed === msg.removed
+            ) {
+                return cached.result ? [cached.result] : [];
+            }
+
+            const rawUsername =
+                msg?.tags?.username ??
+                msg?.sender?.slug ??
+                msg?.author?.name ??
+                msg?.user?.displayId ??
+                "INVALID NAME";
+
+            const username = (typeof rawUsername == "string" ? rawUsername : "")
+                .trim()
+                .toLowerCase();
+
+            const rawMessage =
+                msg?.message?.text ??
+                msg?.message ??
+                msg?.content ??
+                "INVALID MESSAGE";
+
+            const message = (typeof rawMessage == "string" ? rawMessage : "")
+                .trim()
+                .toLowerCase();
+
+            const displayName = String(
+                msg?.tags?.["display-name"] ??
+                    msg?.sender?.username ??
+                    msg?.user?.nickname ??
+                    rawUsername,
+            );
+
+            const valid =
+                currentSettings &&
+                validateMessage(
+                    username,
+                    message,
+                    msg?.tags?.badges ?? {},
+                    msg?.tags ?? {},
                 );
 
-                const valid =
-                    chatSettings &&
-                    validateMessage(username, message, badges, tags);
+            const result = valid
+                ? {
+                      ...msg,
+                      id:
+                          msg?.tags?.id ??
+                          msg?.id ??
+                          cached?.result?.id ??
+                          generateUUID(),
+                      room_id:
+                          msg?.tags?.["source-room-id"] ??
+                          msg?.["chatroom_id"] ??
+                          channelId ??
+                          0,
+                      formattedUser: formatUsername(
+                          username,
+                          displayName,
+                          msg["service"],
+                      ),
+                  }
+                : undefined;
 
-                if (valid) {
-                    return {
-                        ...msg,
-                        id: msg?.tags?.id ?? msg?.id ?? generateUUID(), // THIS MAKES SURE MESSAGES WILL NOT MERGE
-                        room_id:
-                            msg?.tags?.["source-room-id"] ??
-                            msg?.["chatroom_id"] ??
-                            globals["channels"]["TWITCH"]["ID"] ??
-                            0,
-                        formattedUser: formatUsername(
-                            username,
-                            displayName,
-                            msg["service"],
-                        ),
-                    };
-                }
-            })
-            .filter(Boolean) as any,
-    );
+            messageCache.set(msg, {
+                settings: currentSettings,
+                badges: currentBadges,
+                channelId,
+                removed: msg.removed,
+                result,
+            });
+
+            return result ? [result] : [];
+        });
+    });
 
     $effect(() => {
-        if (!chat) return;
+        if (!chat || !chatContent) return;
 
         return stickToBottom(chat, {
+            content: chatContent,
             instant: () => instantScroll,
             smoothness: () => scrollSmoothness,
         });
@@ -350,59 +390,63 @@
 
 <div
     class="chat"
+    class:overlay
     bind:this={chat}
     style="{chatStyle}; {customStyle}"
     {...restProps}
 >
-    {#each filteredMessages as msg (msg.id)}
-        {#if msg.service == "KICK"}
-            <KickChatMessage
-                user={msg.formattedUser}
-                text={msg.content}
-                tags={msg.sender}
-                message_id={msg.id}
-                room_id={globals["channels"]["KICK"]["userID"] ?? msg.room_id}
-                /*
-                random id
-                user id
-                and room id
-                ngl, we need more ids to confuse the devs instead of a unified one like twitch
-                */
-                platform={msg.service}
-                removed={msg.removed}
-            />
-        {:else if msg.service == "GOOGLE"}
-            <YouTubeChatMessage
-                user={msg.author}
-                text={msg.text}
-                tags={msg}
-                message_id={msg.id}
-                room_id={0}
-                platform={msg.service}
-                removed={msg.removed}
-            />
-        {:else if msg.service == "TIKTOK"}
-            <TikTokChatMessage
-                user={msg.formattedUser}
-                text={msg.content}
-                tags={msg}
-                message_id={msg.id}
-                room_id={0}
-                platform={msg.service}
-                removed={msg.removed}
-            />
-        {:else}
-            <TwitchChatMessage
-                user={msg.formattedUser}
-                text={msg.message}
-                tags={msg.tags}
-                message_id={msg.id}
-                room_id={msg.room_id}
-                platform={msg.service}
-                removed={msg.removed}
-            />
-        {/if}
-    {/each}
+    <div class="chat-content" bind:this={chatContent}>
+        {#each filteredMessages as msg (msg.id)}
+            {#if msg.service == "KICK"}
+                <KickChatMessage
+                    user={msg.formattedUser}
+                    text={msg.content}
+                    tags={msg.sender}
+                    message_id={msg.id}
+                    room_id={globals["channels"]["KICK"]["userID"] ??
+                        msg.room_id}
+                    /*
+                    random id
+                    user id
+                    and room id
+                    ngl, we need more ids to confuse the devs instead of a unified one like twitch
+                    */
+                    platform={msg.service}
+                    removed={msg.removed}
+                />
+            {:else if msg.service == "GOOGLE"}
+                <YouTubeChatMessage
+                    user={msg.author}
+                    text={msg.text}
+                    tags={msg}
+                    message_id={msg.id}
+                    room_id={0}
+                    platform={msg.service}
+                    removed={msg.removed}
+                />
+            {:else if msg.service == "TIKTOK"}
+                <TikTokChatMessage
+                    user={msg.formattedUser}
+                    text={msg.content}
+                    tags={msg}
+                    message_id={msg.id}
+                    room_id={0}
+                    platform={msg.service}
+                    removed={msg.removed}
+                />
+            {:else}
+                <TwitchChatMessage
+                    user={msg.formattedUser}
+                    text={msg.message}
+                    tags={msg.tags}
+                    message_id={msg.id}
+                    room_id={msg.room_id}
+                    platform={msg.service}
+                    removed={msg.removed}
+                />
+            {/if}
+        {/each}
+    </div>
 </div>
 
 <style lang="scss">
@@ -422,12 +466,22 @@
     }
 
     .chat {
+        height: 100%;
         max-height: 100%;
         width: 100%;
-        display: flex;
-        flex-direction: column;
         overflow: hidden;
         overflow-anchor: none;
+
+        &.overlay::before {
+            content: "";
+            display: block;
+            height: 100%;
+        }
+
+        .chat-content {
+            display: flow-root;
+        }
+
         word-wrap: break-word;
         word-break: break-word;
         overflow-wrap: break-word;

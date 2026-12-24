@@ -9,6 +9,7 @@
     import { get } from "svelte/store";
     import { previewMessages } from "#stores/previewMessages.js";
     import { messages } from "#lib/chat.js";
+    import { generateUUID } from "#lib/overlayIndex.js";
     import Slider from "#components/Inputs/Slider.svelte";
 
     let { data } = $props();
@@ -37,7 +38,10 @@
                     Math.floor(Math.random() * previewMessages.length)
                 ];
 
-            messages.update((msgs) => [...msgs, random]);
+            messages.update((msgs) => [
+                ...msgs.slice(-99),
+                { ...random, id: generateUUID() },
+            ]);
         }, value);
     }
 
@@ -45,6 +49,7 @@
         adjustSpeed();
 
         mounted = true;
+        return () => clearInterval(interval);
     });
 </script>
 

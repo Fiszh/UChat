@@ -147,7 +147,7 @@
 
         // GET USER INFO AND IF USED CHANNEL ID CONNECT TO IRC
         (async () => {
-            if (TwitchChannelName || TwitchChannelName) {
+            if (TwitchChannelName || TwitchChannelID) {
                 getMainUser(
                     TwitchChannelID
                         ? Number(TwitchChannelID)
@@ -202,16 +202,26 @@
             console.log(globals);
         })();
 
-        if (window.obsstudio)
-            window.addEventListener("obsStreamingStarting", () =>
-                clearChat(true),
+        const onStreamingStarting = () => clearChat(true);
+        if (window.obsstudio) {
+            window.addEventListener(
+                "obsStreamingStarting",
+                onStreamingStarting,
             );
+        }
 
-        setInterval(handleImageRetries, 10000);
+        const retryInterval = setInterval(handleImageRetries, 10000);
+        return () => {
+            clearInterval(retryInterval);
+            window.removeEventListener(
+                "obsStreamingStarting",
+                onStreamingStarting,
+            );
+        };
     });
 </script>
 
-<ChatDisplay />
+<ChatDisplay overlay />
 
 <style>
     :global(body, html) {
