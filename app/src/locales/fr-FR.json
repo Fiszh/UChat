@@ -233,119 +233,119 @@
                 "description": "Activer le rendu des peintures 7TV dans le chat"
             },
             "paintShadows": {
-                "name": "7TV Paint Shadows",
-                "description": "Toggle shadows on 7TV Paints, may cause drops in performance"
+                "name": "Ombres des peintures 7TV",
+                "description": "Activer ou désactiver les ombres sur les peintures 7TV, peut entraîner une baisse des performances"
             },
             "lastMsg": {
-                "name": "Load in latest chat messages",
-                "description": "Load a history of recent chat messages on connect"
+                "name": "Charger les derniers messages du chat",
+                "description": "Charger un historique des messages récents du chat lors de la connexion"
             },
             "clearLive": {
-                "name": "Clear chat when going live (OBS ONLY)",
-                "description": "Clear the chat automatically when the channel goes live"
+                "name": "Effacer le chat lors du passage en direct (OBS UNIQUEMENT)",
+                "description": "Effacer le chat automatiquement lorsque la chaîne passe en direct"
             },
             "gifSize": {
-                "name": "GIF size (px)",
-                "description": "Set the display size of GIFs in pixels. If unset, defaults to 4x the emote size"
+                "name": "Taille des GIF (px)",
+                "description": "Définir la taille d'affichage des GIF en pixels. Si elle n'est pas définie, elle correspond par défaut à 4 fois la taille des émoticônes"
             },
             "gifs": {
-                "name": "GIFs",
-                "description": "Display GIFs in the chat overlay"
+                "name": "GIF",
+                "description": "Afficher les GIF dans l'overlay de chat"
             },
             "track": {
-                "name": "Error tracking",
-                "description": "Opt in or out of error tracking via Better Stack"
+                "name": "Suivi des erreurs",
+                "description": "Activer ou désactiver le suivi des erreurs via Better Stack"
             },
             "firstMsg": {
-                "name": "Highlight first-time messages",
-                "description": "Highlight users first chat messages with a green background"
+                "name": "Mettre en surbrillance les premiers messages",
+                "description": "Mettre en surbrillance les premiers messages des utilisateurs dans le chat avec un fond vert"
             },
             "ffzEffects": {
-                "name": "FrankerFaceZ emote effects",
-                "description": "Allow users to use FrankerFaceZ emote effects"
+                "name": "Effets des émoticônes FrankerFaceZ",
+                "description": "Autoriser les utilisateurs à utiliser les effets des émoticônes FrankerFaceZ"
             },
             "reply": {
-                "name": "Display replies",
-                "description": "Show Twitch chat replies and the messages they respond to (Twitch only)"
+                "name": "Afficher les réponses",
+                "description": "Afficher les réponses du chat Twitch et les messages auxquels elles répondent (Twitch uniquement)"
             }
         }
     },
     "toasts": {
-        "loading_badges": "Loading all badges...",
-        "loaded_badges": "Loaded all badges!",
-        "fail_load_badges": "Failed loading badges!",
-        "url_copied": "Overlay URL has been copied!",
-        "url_copied_fail": "Failed to copy URL, check the console for more info.",
-        "unsupported": "Unsupported.",
-        "no_input": "No input.",
-        "loading_info": "Loading user & channel info...",
-        "loaded_info": "Loaded user & channel info!",
-        "loading_info_fail": "Failed loading user & channel info!",
-        "no_youtube_handle": "No YouTube handle entered!",
-        "resolving_youtube_handle": "Resolving your handle, please wait.",
-        "failed_resolving_youtube_handle": "Failed resolving YouTube handle!",
-        "saved_channel_info": "Saved channel info!",
-        "settings_imported": "Successfully imported settings!",
-        "settings_import_failed": "Failed importing settings...",
-        "pogly_widget_copied": "Pogly Widget has been copied!",
-        "local_fonts_denied": "Permission to access local fonts was denied.",
-        "local_fonts_unsupported": "Your browser does not support the Local Font Access API.",
-        "local_fonts_click_required": "Click anywhere so we can load fonts from your device.",
-        "command_copied": "Command has been copied!",
-        "command_copied_fail": "Failed to copy the command, check the console for more info."
+        "loading_badges": "Chargement de tous les badges...",
+        "loaded_badges": "Tous les badges ont été chargés !",
+        "fail_load_badges": "Échec du chargement des badges !",
+        "url_copied": "L'URL de l'overlay a été copiée !",
+        "url_copied_fail": "Échec de la copie de l'URL, consultez la console pour plus d'informations.",
+        "unsupported": "Non pris en charge.",
+        "no_input": "Aucune entrée.",
+        "loading_info": "Chargement des informations de l'utilisateur et de la chaîne...",
+        "loaded_info": "Les informations de l'utilisateur et de la chaîne ont été chargées !",
+        "loading_info_fail": "Échec du chargement des informations de l'utilisateur et de la chaîne !",
+        "no_youtube_handle": "Aucun identifiant YouTube saisi !",
+        "resolving_youtube_handle": "Résolution de votre identifiant en cours, veuillez patienter.",
+        "failed_resolving_youtube_handle": "Échec de la résolution de l'identifiant YouTube !",
+        "saved_channel_info": "Informations de la chaîne enregistrées !",
+        "settings_imported": "Paramètres importés avec succès !",
+        "settings_import_failed": "Échec de l'importation des paramètres...",
+        "pogly_widget_copied": "Le widget Pogly a été copié !",
+        "local_fonts_denied": "L'autorisation d'accéder aux polices locales a été refusée.",
+        "local_fonts_unsupported": "Votre navigateur ne prend pas en charge l'API Local Font Access.",
+        "local_fonts_click_required": "Cliquez n'importe où afin que nous puissions charger les polices depuis votre appareil.",
+        "command_copied": "La commande a été copiée !",
+        "command_copied_fail": "Échec de la copie de la commande, consultez la console pour plus d'informations."
     },
     "banners": {
-        "issues": "We're having issues - some features may be unavailable",
-        "outage": "We're experiencing a major outage - working on it",
-        "resolved": "Issues have been resolved!",
-        "fail": "Unable to fetch status info. Please click here to view our status page.",
-        "message_creator_buggy": "The message creator might be buggy on {browser}"
+        "issues": "Nous rencontrons des problèmes - certaines fonctionnalités peuvent être indisponibles",
+        "outage": "Nous subissons une panne majeure - nous travaillons à sa résolution",
+        "resolved": "Les problèmes ont été résolus !",
+        "fail": "Impossible de récupérer les informations d'état. Veuillez cliquer ici pour consulter notre page d'état.",
+        "message_creator_buggy": "Le créateur de messages peut rencontrer des bugs sur {browser}"
     },
     "error_page": {
-        "oops": "Oops,",
-        "url_hint": "Check the URL or try one of the options below.",
-        "version_label": "Version:",
-        "code_label": "Code:",
-        "go_back": "Go back a page",
-        "go_home": "Go back homepage",
-        "channel_not_found": "ERROR: channel not found",
+        "oops": "Oups,",
+        "url_hint": "Vérifiez l'URL ou essayez l'une des options ci-dessous.",
+        "version_label": "Version :",
+        "code_label": "Code :",
+        "go_back": "Revenir à la page précédente",
+        "go_home": "Revenir à la page d'accueil",
+        "channel_not_found": "ERREUR : chaîne introuvable",
         "status": {
             "401": {
-                "title": "unauthorized!",
-                "message": "You are unauthorized to view this page."
+                "title": "non autorisé !",
+                "message": "Vous n'êtes pas autorisé à consulter cette page."
             },
             "403": {
-                "title": "no permission!",
-                "message": "You do not have permission to view this page."
+                "title": "aucune permission !",
+                "message": "Vous n'avez pas la permission de consulter cette page."
             },
             "404": {
-                "title": "page not found!",
-                "message": "Looks like the page you're trying to reach doesn't exist or was moved."
+                "title": "page introuvable !",
+                "message": "Il semble que la page que vous essayez d'atteindre n'existe pas ou a été déplacée."
             },
             "418": {
-                "title": "I'm a teapot!",
-                "message": "Sorry, I refuse to brew coffee because I'm, permanently, a teapot."
+                "title": "Je suis une théière !",
+                "message": "Désolé, je refuse de préparer du café car je suis, de façon permanente, une théière."
             },
             "500": {
-                "title": "unexpected error.",
-                "message": "Please refresh or try again. If the issue persists, contact us."
+                "title": "erreur inattendue.",
+                "message": "Veuillez actualiser la page ou réessayer. Si le problème persiste, contactez-nous."
             },
             "default": {
-                "title": "an error occurred.",
-                "message": "Please refresh or try again. If the issue persists, contact us."
+                "title": "une erreur s'est produite.",
+                "message": "Veuillez actualiser la page ou réessayer. Si le problème persiste, contactez-nous."
             }
         },
         "chat_messages": {
-            "msg_1": "chat where is the page PauseChamp",
-            "msg_2": "bro the page is gone NOOOO",
-            "msg_3": "who broke the site RAGEY",
-            "msg_4": "the page is gone Sadge",
-            "msg_5": "SadgeCry the page was right here",
-            "msg_6": "@uniiDev ur site is cooked bro",
-            "msg_7": "have you tried turning it off and on again Nerd",
-            "msg_8": "bro needs to learn nginx omE",
-            "msg_9": "unban the page mods",
-            "msg_10": "mods can we get the page back Prayge"
+            "msg_1": "le chat elle est où la page ? PauseChamp",
+            "msg_2": "frérot la page a disparu NOOOO",
+            "msg_3": "qui a cassé le site RAGEY",
+            "msg_4": "la page a disparu Sadge",
+            "msg_5": "SadgeCry la page était juste là",
+            "msg_6": "@uniiDev ton site est cramé frérot",
+            "msg_7": "as-tu essayé de l'éteindre et de le rallumer, Nerd ?",
+            "msg_8": "frérot a besoin d'apprendre nginx omE",
+            "msg_9": "débannissez la page les modos",
+            "msg_10": "les modos on peut récupérer la page svp Prayge"
         }
     },
     "pages": {
