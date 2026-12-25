@@ -60,177 +60,177 @@
         "login": "Connexion",
         "logout": "Déconnexion",
         "enable_all": "Tout activer",
-        "disable_all": "Disable All",
-        "input_required": "Input Required",
-        "username": "Username",
+        "disable_all": "Tout désactiver",
+        "input_required": "Saisie requise",
+        "username": "Nom d'utilisateur",
         "message": "Message",
-        "channel": "Channel"
+        "channel": "Chaîne"
     },
     "notices": {
-        "api_requests": "We log API requests to help prevent abuse."
+        "api_requests": "Nous enregistrons les requêtes API pour aider à prévenir les abus."
     },
     "channel_input": {
-        "name": "{platform} Channel Name",
-        "id": "{platform} Channel ID",
-        "handle": "{platform} Channel Handle"
+        "name": "Nom de la chaîne {platform}",
+        "id": "ID de la chaîne {platform}",
+        "handle": "Identifiant de la chaîne {platform}"
     },
     "mobile_footer": {
-        "settings": "Settings",
-        "preview": "Preview"
+        "settings": "Paramètres",
+        "preview": "Aperçu"
     },
     "branding": {
-        "tagline": "{name} Multiplatform Chat Overlay (Twitch, Kick & YouTube)"
+        "tagline": "Overlay de chat multiplateforme {name} (Twitch, Kick et YouTube)"
     },
     "sidebar": {
-        "home": "Home",
+        "home": "Accueil",
         "message_creator": {
-            "pc": "Message creator",
-            "mobile": "Create"
+            "pc": "Créateur de messages",
+            "mobile": "Créer"
         },
-        "convert": "Convert",
+        "convert": "Convertir",
         "language": {
-            "pc": "Language",
-            "mobile": "Lang"
+            "pc": "Langue",
+            "mobile": "Langue"
         },
         "info": {
-            "pc": "Info & Privacy",
-            "mobile": "Info"
+            "pc": "Infos et confidentialité",
+            "mobile": "Infos"
         },
         "suggestions": {
-            "pc": "Suggestions & Bugs",
-            "mobile": "Ideas"
+            "pc": "Suggestions et bugs",
+            "mobile": "Idées"
         },
-        "support": "Support"
+        "support": "Soutenir"
     },
     "footer": {
-        "login_note": "Login is not required.",
-        "token_note": "Your token is only shared to validate and never stored on the server."
+        "login_note": "La connexion n'est pas obligatoire.",
+        "token_note": "Votre jeton est uniquement partagé à des fins de validation et n'est jamais stocké sur le serveur."
     },
     "display": {
-        "quick_preview": "Quick Preview",
+        "quick_preview": "Aperçu rapide",
         "top": {
-            "title": "Chat Preview",
-            "description": "Live preview of your settings"
+            "title": "Aperçu du chat",
+            "description": "Aperçu en direct de vos paramètres"
         },
         "bottom": {
             "header": {
-                "title": "Chat Preview Settings",
+                "title": "Paramètres d'aperçu du chat",
                 "load_badges": {
-                    "pc": "Load More Badges",
-                    "mobile": "Load Badges"
+                    "pc": "Charger plus de badges",
+                    "mobile": "Charger les badges"
                 },
-                "reset_settings": "Reset Settings"
+                "reset_settings": "Réinitialiser les paramètres"
             },
             "chat_background": {
-                "title": "Chat Background"
+                "title": "Arrière-plan du chat"
             },
             "custom_message": {
-                "title": "Custom Message",
-                "input_placeholder": "Message to display..."
+                "title": "Message personnalisé",
+                "input_placeholder": "Message à afficher..."
             },
             "channel_info": {
-                "title": "Channel Info",
-                "manage": "Manage Channels"
+                "title": "Infos de la chaîne",
+                "manage": "Gérer les chaînes"
             },
             "overlay_url": {
-                "title": "Overlay URL",
-                "copy_url": "Copy URL",
-                "import_settings": "Import Settings",
-                "use_as_pogly_widget": "Use as Pogly widget"
+                "title": "URL de l'overlay",
+                "copy_url": "Copier l'URL",
+                "import_settings": "Importer les paramètres",
+                "use_as_pogly_widget": "Utiliser comme widget Pogly"
             }
         }
     },
     "global_settings": {
-        "title": "{name} Settings",
-        "not_logged_in": "You are not logged in",
-        "no_changes": "No settings changed",
-        "save_error": "There was an error saving your settings",
-        "no_server_data": "No data received from the server!",
-        "delete_error": "There was an error deleting your settings"
+        "title": "Paramètres de {name}",
+        "not_logged_in": "Vous n'êtes pas connecté",
+        "no_changes": "Aucun paramètre modifié",
+        "save_error": "Une erreur s'est produite lors de l'enregistrement de vos paramètres",
+        "no_server_data": "Aucune donnée reçue du serveur !",
+        "delete_error": "Une erreur s'est produite lors de la suppression de vos paramètres"
     },
     "auth": {
-        "channel_fetch_failed": "Failed to get the channel {channel}."
+        "channel_fetch_failed": "Échec de la récupération de la chaîne {channel}."
     },
     "settings": {
-        "show_hidden": "Show hidden settings",
-        "non_reactive": "Does not affect the chat preview",
-        "hidden": "hidden",
+        "show_hidden": "Afficher les paramètres masqués",
+        "non_reactive": "N'affecte pas l'aperçu du chat",
+        "hidden": "masqué",
         "items": {
             "msgBold": {
-                "name": "Message boldness",
-                "description": "Adjust how bold messages appear. Some fonts may not show every boldness setting."
+                "name": "Épaisseur du message",
+                "description": "Ajuste l'épaisseur du gras des messages. Certaines polices ne prennent pas en charge tous les niveaux d'épaisseur."
             },
             "msgCaps": {
-                "name": "Messages are in UPPERCASE",
-                "description": "Convert all chat message text to uppercase"
+                "name": "Les messages sont en MAJUSCULES",
+                "description": "Convertit tout le texte des messages du chat en majuscules"
             },
             "smoothScroll": {
-                "name": "Smooth message scroll",
-                "description": "Animate scrolling for new messages when possible, may jump if messages arrive rapidly"
+                "name": "Défilement fluide des messages",
+                "description": "Anime le défilement des nouveaux messages lorsque c'est possible, peut sauter si les messages arrivent rapidement"
             },
             "font": {
-                "name": "Custom chat font",
-                "description": "Type a custom font name to use a Google Font, or select one from the list"
+                "name": "Police de chat personnalisée",
+                "description": "Saisissez un nom de police personnalisé pour utiliser une Google Font, ou sélectionnez-en une dans la liste"
             },
             "fontColor": {
-                "name": "Chat font color (hex)",
-                "description": "Change the chat text color"
+                "name": "Couleur de police du chat (hex)",
+                "description": "Changer la couleur du texte du chat"
             },
             "fontSize": {
-                "name": "Font & Badge size (px)",
-                "description": "Set the size of message text and badges in pixels, changing this will also automatically scale emotes"
+                "name": "Taille de la police et des badges (px)",
+                "description": "Définissez la taille du texte des messages et des badges en pixels, modifier cette valeur mettra également les émoticônes à l'échelle automatiquement"
             },
             "fontStroke": {
-                "name": "Font stroke",
-                "description": "Enable an outline stroke around chat text for readability (note: outline does not apply to 7TV paints)"
+                "name": "Contour de police",
+                "description": "Activer un contour autour du texte du chat pour améliorer la lisibilité (remarque : le contour ne s'applique pas aux peintures 7TV)"
             },
             "fontShadow": {
-                "name": "Message shadow",
-                "description": "Add a shadow behind messages"
+                "name": "Ombre des messages",
+                "description": "Ajouter une ombre derrière les messages"
             },
             "emoteSize": {
-                "name": "Emote size (px)",
-                "description": "Set the display size of emotes in pixels. If unset, defaults to font size + 5 px"
+                "name": "Taille des émoticônes (px)",
+                "description": "Définissez la taille d'affichage des émoticônes en pixels. Si cette valeur n'est pas définie, elle correspond par défaut à la taille de la police + 5 px"
             },
             "fadeOut": {
-                "name": "Text fade out (seconds)",
-                "description": "Automatically fade out messages after the specified number of seconds"
+                "name": "Fondu de sortie du texte (secondes)",
+                "description": "Faire disparaître automatiquement les messages en fondu après le nombre de secondes spécifié"
             },
             "badges": {
                 "name": "Badges",
-                "description": "Choose which badges to show in chat"
+                "description": "Choisir les badges à afficher dans le chat"
             },
             "badgesTTV": {
-                "name": "Display only Twitch badges",
-                "description": "When enabled, only Twitch badges will be displayed"
+                "name": "Afficher uniquement les badges Twitch",
+                "description": "Lorsque cette option est activée, seuls les badges Twitch seront affichés"
             },
             "redeem": {
-                "name": "Display Redeems & Usernotices",
-                "description": "Show channel points redeems, subscriptions, and announcements in chat"
+                "name": "Afficher les échanges et les notifications utilisateur",
+                "description": "Afficher les échanges de points de chaîne, les abonnements et les annonces dans le chat"
             },
             "bots": {
-                "name": "Show bot messages",
-                "description": "Show or hide messages from chat bots (detected via Twitch, FFZ badges & custom list)"
+                "name": "Afficher les messages des bots",
+                "description": "Afficher ou masquer les messages des bots du chat (détectés via les badges Twitch, FFZ et une liste personnalisée)"
             },
             "userBL": {
-                "name": "Custom user blacklist (separate using spaces)",
-                "description": "Space-separated list of usernames to hide from chat"
+                "name": "Liste noire d'utilisateurs personnalisée (séparez par des espaces)",
+                "description": "Liste de noms d'utilisateur séparés par des espaces à masquer dans le chat"
             },
             "prefixBL": {
-                "name": "Custom prefix blacklist (separate using spaces)",
-                "description": "Space-separated list of message prefixes to hide (e.g. !commands)"
+                "name": "Liste noire de préfixes personnalisée (séparez par des espaces)",
+                "description": "Liste de préfixes de messages séparés par des espaces à masquer (ex. : !commandes)"
             },
             "modAction": {
-                "name": "Moderation actions",
-                "description": "Moderation actions like deletions, timeouts, bans, and clears affect chat messages"
+                "name": "Actions de modération",
+                "description": "Les actions de modération telles que les suppressions, les exclusions temporaires, les bannissements et les nettoyages affectent les messages du chat"
             },
             "mentionColor": {
-                "name": "Mentions are colored",
-                "description": "Highlight user mentions (users must have typed in chat before)"
+                "name": "Les mentions sont colorées",
+                "description": "Mettre en surbrillance les mentions d'utilisateurs (les utilisateurs doivent avoir écrit dans le chat auparavant)"
             },
             "paints": {
-                "name": "7TV Paints",
-                "description": "Enable rendering of 7TV Paints in chat"
+                "name": "Peintures 7TV",
+                "description": "Activer le rendu des peintures 7TV dans le chat"
             },
             "paintShadows": {
                 "name": "7TV Paint Shadows",
@@ -350,123 +350,123 @@
     },
     "pages": {
         "convert": {
-            "title": "Convert your chat overlay settings to UChat",
-            "warning_bugs": "Bugs could occur, please be aware.",
-            "warning_settings": "Not every setting exists in UChat.",
-            "supported": "Currently supported: JChat & ChatIS.",
+            "title": "Convertir vos paramètres d'overlay de chat vers UChat",
+            "warning_bugs": "Des bugs peuvent survenir, veuillez en être conscient.",
+            "warning_settings": "Tous les paramètres n'existent pas dans UChat.",
+            "supported": "Actuellement pris en charge : JChat & ChatIS.",
             "url_input": {
-                "title": "Chat Overlay URL",
-                "convert_button": "Convert & Copy"
+                "title": "URL de l'overlay de chat",
+                "convert_button": "Convertir et copier"
             }
         },
         "help": {
             "info": {
-                "title": "Info & Privacy",
-                "description": "All the info you need to get started with UChat"
+                "title": "Infos et confidentialité",
+                "description": "Toutes les infos nécessaires pour bien démarrer avec UChat"
             },
             "faq": "FAQ",
-            "privacy": "Privacy & Security",
+            "privacy": "Confidentialité et sécurité",
             "privacy_items": {
-                "item_1": "Your Twitch token is never stored; it is only sent to the server when needed to authenticate actions like login, saving, or deleting your settings.",
-                "item_2": "Settings you change are saved only in your browser so they stay after refresh or returning to the page; they are not stored on our servers unless you are a tester saving global settings.",
-                "item_3": "For testers, we store only their Twitch user ID and the settings they changed from default—nothing else.",
-                "item_4": "Pressing \"Save\" updates your saved global settings; \"Delete\" removes all your saved settings from our servers.",
-                "item_5": "Using \"Reset Settings\" clears all locally saved settings in your browser.",
-                "item_6": "We log requests only when a platform requires our server to provide data. Logged details may include the channel, overlay version, referrer, user agent, cache status, and Cloudflare Ray ID. We don't log or store IP addresses.",
-                "item_7": "Requests pass through Cloudflare, which processes data separately under its own privacy policy.",
-                "item_end": "UChat and all services under unii.dev are independent and are not affiliated, endorsed by, or sponsored by Twitch Interactive, Inc., YouTube, LLC, Kick Streaming Pty Ltd., or TikTok Ltd."
+                "item_1": "Votre jeton Twitch n'est jamais stocké, il est uniquement envoyé au serveur lorsque cela est nécessaire pour authentifier des actions telles que la connexion, l'enregistrement ou la suppression de vos paramètres.",
+                "item_2": "Les paramètres que vous modifiez sont enregistrés uniquement dans votre navigateur afin d'être conservés après une actualisation ou lors de votre retour sur la page, ils ne sont pas stockés sur nos serveurs, sauf si vous êtes un testeur enregistrant des paramètres globaux.",
+                "item_3": "Pour les testeurs, nous stockons uniquement leur identifiant utilisateur Twitch et les paramètres qu'ils ont modifiés par rapport aux valeurs par défaut — rien d'autre.",
+                "item_4": "Appuyer sur \"Enregistrer\" met à jour vos paramètres globaux enregistrés, \"Supprimer\" efface tous vos paramètres enregistrés de nos serveurs.",
+                "item_5": "L'utilisation de \"Réinitialiser les paramètres\" efface tous les paramètres enregistrés localement dans votre navigateur.",
+                "item_6": "Nous journalisons les requêtes uniquement lorsqu'une plateforme exige que notre serveur fournisse des données. Les détails journalisés peuvent inclure la chaîne, la version de l'overlay, le référent, l'agent utilisateur, l'état du cache et le Cloudflare Ray ID. Nous ne journalisons ni ne stockons les adresses IP.",
+                "item_7": "Les requêtes passent par Cloudflare, qui traite les données séparément conformément à sa propre politique de confidentialité.",
+                "item_end": "UChat et tous les services sous unii.dev sont indépendants et ne sont ni affiliés à Twitch Interactive, Inc., YouTube, LLC, Kick Streaming Pty Ltd. ou TikTok Ltd., ni approuvés ou sponsorisés par ces sociétés."
             },
             "faq_items": {
                 "item_1": {
-                    "question": "What is UChat?",
-                    "answer": "UChat is an open-source (AGPL-3.0-or-later) multiplatform chat overlay for Twitch, Kick, and YouTube that supports 7TV, BetterTTV, and FrankerFaceZ emotes."
+                    "question": "Qu'est-ce que UChat ?",
+                    "answer": "UChat est un overlay de chat multiplateforme open source (AGPL-3.0-or-later) pour Twitch, Kick et YouTube qui prend en charge les emotes 7TV, BetterTTV et FrankerFaceZ."
                 },
                 "item_2": {
-                    "question": "How do I get my overlay URL?",
-                    "answer": "After adding your channel and customizing your settings, the overlay URL will appear in the 'Overlay URL' section where you can copy it using the copy button."
+                    "question": "Comment obtenir l'URL de mon overlay ?",
+                    "answer": "Après avoir ajouté votre chaîne et personnalisé vos paramètres, l'URL de l'overlay apparaîtra dans la section \"URL de l'overlay\" où vous pourrez la copier à l'aide du bouton de copie."
                 },
                 "item_3": {
-                    "question": "Who made UChat?",
-                    "answer": "UChat was made by {uniidev} with the help of {ftk789} & {creepycode}."
+                    "question": "Qui a créé UChat ?",
+                    "answer": "UChat a été créé par {uniidev} avec l'aide de {ftk789} et {creepycode}."
                 },
                 "item_4": {
-                    "question": "What chat commands are available?",
-                    "answer": "Commands can only be used by the broadcaster or a mod; you can also use commands with !uchat <command>. Click to copy a command.",
+                    "question": "Quelles commandes de chat sont disponibles ?",
+                    "answer": "Les commandes ne peuvent être utilisées que par le diffuseur ou un modérateur, vous pouvez également utiliser les <command> avec !uchat. Cliquez pour copier une commande.",
                     "commands": {
-                        "reloadchat": "Reloads the overlay",
-                        "refreshchat": "Refreshes the overlay",
-                        "reloadws": "Reconnects the 7TV and BTTV WebSockets",
-                        "reconnectchat": "Reconnects to Twitch IRC",
-                        "chatversion": "Shows Chat Overlay Version (reuse command to disable)",
-                        "hideloading": "Hides the loading UI (e.g. if an API is down)",
-                        "multichat": "Disables multiplatform badges (reuse command to enable)"
+                        "reloadchat": "Recharge l'overlay",
+                        "refreshchat": "Actualise l'overlay",
+                        "reloadws": "Reconnecte les WebSockets BTTV et 7TV",
+                        "reconnectchat": "Se reconnecte à l'IRC de Twitch",
+                        "chatversion": "Affiche la version de l'overlay de chat (réutilisez la commande pour désactiver)",
+                        "hideloading": "Masque l'interface de chargement (par ex. si une API est indisponible)",
+                        "multichat": "Désactive les badges multiplateformes (réutilisez la commande pour activer)"
                     }
                 },
                 "item_5": {
-                    "question": "What is YAUTO?",
-                    "answer": "YAUTO, short for \"Yet Another Useless Twitch Overlay,\" was the former name of this project. It was renamed to UChat on August 2, 2025 for a cleaner and more recognizable name."
+                    "question": "Qu'est-ce que YAUTO ?",
+                    "answer": "YAUTO, acronyme de \"Yet Another Useless Twitch Overlay\", était l'ancien nom de ce projet. Il a été renommé UChat le 2 août 2025 pour un nom plus clair et plus reconnaissable."
                 },
                 "item_6": {
-                    "question": "Is Twitch login required?",
-                    "answer": "No."
+                    "question": "La connexion à Twitch est-elle obligatoire ?",
+                    "answer": "Non."
                 },
                 "item_7": {
-                    "question": "Why is there a login button?",
-                    "answer": "Early testers of UChat can log in to save their settings globally. This way, they only need to enter their channel name without using a long overlay URL."
+                    "question": "Pourquoi y a-t-il un bouton de connexion ?",
+                    "answer": "Les premiers testeurs de UChat peuvent se connecter pour enregistrer leurs paramètres de manière globale. Ainsi, il leur suffit d'indiquer le nom de leur chaîne sans avoir à utiliser une longue URL d'overlay."
                 },
                 "item_8": {
-                    "question": "How do the Save and Delete buttons work for testers?",
-                    "answer": "Pressing Save updates only the settings you've changed on the server linked to your user ID. Delete removes all your saved global settings from the server. Local browser settings aren't affected by Delete."
+                    "question": "Comment fonctionnent les boutons Enregistrer et Supprimer pour les testeurs ?",
+                    "answer": "L'appui sur Enregistrer met à jour uniquement les paramètres que vous avez modifiés sur le serveur lié à votre identifiant utilisateur. Supprimer efface tous vos paramètres globaux enregistrés sur le serveur. Les paramètres locaux du navigateur ne sont pas affectés par Supprimer."
                 },
                 "item_9": {
-                    "question": "What are the chances of becoming a tester?",
-                    "answer": "The testing phase is over. Currently, no new testers are being accepted."
+                    "question": "Quelles sont les chances de devenir testeur ?",
+                    "answer": "La phase de test est terminée. Actuellement, aucun nouveau testeur n'est accepté."
                 },
                 "item_10": {
-                    "question": "Why do my settings stay after refreshing?",
-                    "answer": "They are saved in your browser. Click 'Reset Settings' to reset."
+                    "question": "Pourquoi mes paramètres restent-ils enregistrés après l'actualisation ?",
+                    "answer": "Ils sont enregistrés dans votre navigateur. Cliquez sur \"Réinitialiser les paramètres\" pour réinitialiser."
                 },
                 "item_11": {
-                    "question": "Where can I find the API?",
-                    "answer": "You can access the public API documentation here.",
+                    "question": "Où puis-je trouver l'API ?",
+                    "answer": "Vous pouvez accéder à la documentation de l'API publique ici.",
                     "links": {
-                        "here": "here"
+                        "here": "ici"
                     }
                 },
                 "item_12": {
-                    "question": "Can I use this overlay or its API for my own project?",
-                    "answer": "Yes, you can use the documented public API and embed the overlay in your own project, but undocumented endpoints are off limits. The \"Embed of\" credit must stay visible. Covering it will get your website blocked globally, and so will bypassing restrictions (e.g. CORS). Everything is provided as is: we're not responsible if something breaks or if we change how things work."
+                    "question": "Puis-je utiliser cet overlay ou son API pour mon propre projet ?",
+                    "answer": "Oui, vous pouvez utiliser l'API publique documentée et intégrer l'overlay dans votre propre projet, mais les points de terminaison non documentés sont interdits. La mention \"Embed of\" doit rester visible. La masquer entraînera le blocage global de votre site web, tout comme le contournement des restrictions (par exemple, CORS). Tout est fourni en l'état : nous ne sommes pas responsables si quelque chose cesse de fonctionner ou si nous modifions le fonctionnement des services."
                 },
                 "item_13": {
-                    "question": "Where can I find the source code?",
-                    "answer": "You can find the source code on {github}."
+                    "question": "Où puis-je trouver le code source ?",
+                    "answer": "Vous pouvez trouver le code source sur {github}."
                 },
                 "item_14": {
-                    "question": "Is my Twitch token safe?",
-                    "answer": "Your token is only used for validation and is never stored on our servers."
+                    "question": "Mon jeton Twitch est-il en sécurité ?",
+                    "answer": "Votre jeton est uniquement utilisé pour la validation et n'est jamais enregistré sur nos serveurs."
                 },
                 "item_15": {
-                    "question": "What does our error tracking collect?",
-                    "answer": "We log error messages, stack traces, and basic browser/OS data when an error or crash happens. We don't record sessions or intentionally collect personal data. This data is only shared with our error-tracking provider, Better Stack."
+                    "question": "Que collecte notre suivi des erreurs ?",
+                    "answer": "Nous enregistrons les messages d'erreur, les traces de pile et les données de base du navigateur ou du système d'exploitation lorsqu'une erreur ou un plantage se produit. Nous n'enregistrons pas les sessions et ne collectons pas intentionnellement de données personnelles. Ces données sont uniquement partagées avec notre fournisseur de suivi des erreurs, Better Stack."
                 },
                 "item_16": {
-                    "question": "Why don't some FFZ emote effects work?",
-                    "answer": "Some FFZ emote effects are sub-only, and some need changes to how emotes are rendered. We're planning to support them while respecting the sub-only limits."
+                    "question": "Pourquoi certains effets d'émoticônes FFZ ne fonctionnent-ils pas ?",
+                    "answer": "Certains effets d'émoticônes FFZ sont réservés aux abonnés et d'autres nécessitent des modifications dans le rendu des émoticônes. Nous prévoyons de les prendre en charge tout en respectant les limites réservées aux abonnés."
                 },
                 "item_17": {
-                    "question": "Is UChat affected by recent CVEs?",
-                    "answer": "We keep UChat updated with known security fixes, but may not learn about new CVEs immediately. We patch issues affecting UChat as soon as possible. Please report any security issues."
+                    "question": "UChat est-il affecté par des CVE récentes ?",
+                    "answer": "Nous maintenons UChat à jour avec les correctifs de sécurité connus, mais nous pourrions ne pas être informés immédiatement des nouvelles CVE. Nous corrigeons les problèmes affectant UChat dès que possible. Veuillez signaler tout problème de sécurité."
                 },
                 "item_end": {
-                    "question": "What if my question isn't listed here?",
-                    "answer": "For more information, you can reach out via {twitch} or {discord}."
+                    "question": "Que faire si ma question ne figure pas ici ?",
+                    "answer": "Pour plus d'informations, vous pouvez nous contacter via {twitch} ou {discord}."
                 }
             }
         },
         "message_creator": {
-            "title": "UChat Message Creator",
-            "fetch_channel": "Fetch Channel & User",
-            "download": "Download image"
+            "title": "Créateur de messages UChat",
+            "fetch_channel": "Récupérer la chaîne et l'utilisateur",
+            "download": "Télécharger l'image"
         }
     }
 }
