@@ -263,6 +263,10 @@
             "ffzEffects": {
                 "name": "Efekty emotek FrankerFaceZ",
                 "description": "Zezwalaj użytkownikom na używanie efektów emotek FrankerFaceZ"
+            },
+            "reply": {
+                "name": "Display replies",
+                "description": "Show Twitch chat replies and the messages they respond to (Twitch only)"
             }
         }
     },
@@ -370,7 +374,7 @@
                 "item_5": "Używanie \"Resetuj ustawienia\" usuwa wszystkie lokalnie zapisane ustawienia w przeglądarce.",
                 "item_6": "Rejestrujemy żądania tylko wtedy, gdy platforma wymaga dostarczenia danych przez nasz serwer. Zarejestrowane dane mogą zawierać kanał, wersję nakładki, adres strony odsyłającej, agent użytkownika, status pamięci podręcznej i Cloudflare Ray ID. Nie rejestrujemy ani nie przechowujemy adresów IP.",
                 "item_7": "Żądania przechodzą przez Cloudflare, który przetwarza dane osobno w ramach własnej polityki prywatności.",
-                "item_end": "UChat i wszystkie usługi świadczone pod unii.dev są niezależne i nie są powiązane, zatwierdzone lub sponsorowane przez Twitch Interactive, Inc. YouTube, LLC lub Kick Streaming Pty Ltd."
+                "item_end": "UChat and all services under unii.dev are independent and are not affiliated, endorsed by, or sponsored by Twitch Interactive, Inc., YouTube, LLC, Kick Streaming Pty Ltd., or TikTok Ltd."
             },
             "faq_items": {
                 "item_1": {
