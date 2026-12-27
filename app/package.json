@@ -33,7 +33,7 @@
         "svelte": "^5.60.2",
         "svelte-check": "^4.7.5",
         "svelte-render-scan": "^1.1.0",
-        "typescript": "^6.0.2",
+        "typescript": "^7.1.2",
         "vite": "^8.1.5",
         "vite-plugin-lucide-preprocess": "^1.8.0",
         "youtubei.js": "^18.0.0"
