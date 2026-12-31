@@ -36,7 +36,7 @@
         "typescript": "^6.0.2",
         "vite": "^8.1.5",
         "vite-plugin-lucide-preprocess": "^2.0.0",
-        "youtubei.js": "^18.0.0"
+        "youtubei.js": "^18.3.0"
     },
     "dependencies": {
         "@lucide/svelte": "^1.25.0",
