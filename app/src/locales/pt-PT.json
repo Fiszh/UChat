@@ -266,7 +266,7 @@
             },
             "reply": {
                 "name": "Display replies",
-                "description": "Show Twitch chat replies and the messages they respond to (Twitch only)"
+                "description": "Mostrar as respostas do chat da Twitch e as mensagens às quais elas respondem (apenas Twitch)"
             }
         }
     },
